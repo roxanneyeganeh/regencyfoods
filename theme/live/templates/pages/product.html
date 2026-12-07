@@ -147,7 +147,7 @@ blog:
 </div>
 
 <div class="pd-x pd-x--in">
-<section><h2>Description</h2>{{#if product.description}}<div class="pd-about">{{{product.description}}}</div>{{/if}}</section>
+<section><h2>Description</h2>{{#if product.description}}<div class="pd-about">{{{product.description}}}</div>{{/if}}</section><script nonce="{{nonce}}">/*RF-H1-DEMOTE*/(function(){var a=document.querySelector(".pd-about");if(!a)return;a.querySelectorAll("h1").forEach(function(h){var n=document.createElement("h2");n.innerHTML=h.innerHTML;for(var i=0;i<h.attributes.length;i++)n.setAttribute(h.attributes[i].name,h.attributes[i].value);h.parentNode.replaceChild(n,h);});})();</script>
 <section class="pd-nutsec" hidden><h2>Nutrition</h2><div class="pd-nut"></div>
 </div>
 <p class="ph"><a href="/wishlist.php?action=add&amp;product_id={{product.id}}">Add to Wish List</a></p>

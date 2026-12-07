@@ -24,3 +24,7 @@ Storefront → Themes → Upload theme, then Apply.
 | --- | --- | --- |
 | `backup/live-2026-12-07-pre-seo` | 2026-12-07 | Live theme before any SEO changes. Includes stock, basket, coupon, checkout and out-of-stock fixes made 5–7 Dec 2026. |
 | `main` after commit "SEO batch 1" | 2026-12-07 | Structured data (Organization/WholesaleStore, WebSite, CollectionPage, Product+Offer, BreadcrumbList), Open Graph/Twitter tags, noindex on search + basket, logo H1→div, menu links straight to pages, Product availability synced from live stock. Files: templates/layout/base.html, pages/product.html, pages/search.html, pages/cart.html, components/common/header.html. |
+
+## 2026-12-07 (post-SEO clean-ups, after commit 3bc3f5c)
+- `templates/pages/product.html`: `RF-H1-DEMOTE` script — demotes any `<h1>` inside the rendered product description (`.pd-about`) to `<h2>` in the browser. Display only; stored product descriptions untouched. (A server-side `replace` helper version was tried first and caused HTTP 500 on product pages for ~1 min; reverted.)
+- Admin (not in theme files): Cheese and Dairy category page title set to "Cheese and Dairy Wholesale | Regency Foods London"; Marketing→Banners "Where Quality Matters" set not visible; categories Shipping & Returns / Contact Us / About Us disabled (duplicate `-1` URLs out of sitemap).
