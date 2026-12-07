@@ -3,6 +3,7 @@ product_results:
     limit: {{theme_settings.searchpage_products_per_page}}
 ---
 {{#partial "head"}}
+<meta name="robots" content="noindex, follow">
 {{#if pagination.product_results.previous}}<link rel="prev" href="{{pagination.product_results.previous}}">{{/if}}
 {{#if pagination.product_results.next}}<link rel="next" href="{{pagination.product_results.next}}">{{/if}}
 {{/partial}}

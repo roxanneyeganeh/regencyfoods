@@ -23,3 +23,4 @@ Storefront → Themes → Upload theme, then Apply.
 | Branch | Date | What |
 | --- | --- | --- |
 | `backup/live-2026-12-07-pre-seo` | 2026-12-07 | Live theme before any SEO changes. Includes stock, basket, coupon, checkout and out-of-stock fixes made 5–7 Dec 2026. |
+| `main` after commit "SEO batch 1" | 2026-12-07 | Structured data (Organization/WholesaleStore, WebSite, CollectionPage, Product+Offer, BreadcrumbList), Open Graph/Twitter tags, noindex on search + basket, logo H1→div, menu links straight to pages, Product availability synced from live stock. Files: templates/layout/base.html, pages/product.html, pages/search.html, pages/cart.html, components/common/header.html. |

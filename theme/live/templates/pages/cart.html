@@ -2,6 +2,7 @@
 cart: true
 ---
 {{inject 'cancelButtonText' (lang 'common.cancel')}}
+{{#partial "head"}}<meta name="robots" content="noindex, nofollow">{{/partial}}
 {{#partial "page"}}
 {{inject 'invalidEntryMessage' (lang 'cart.invalid_entry_message')}}
 <nav class="grid crumbs" aria-label="Breadcrumb"><a href="{{urls.home}}">Home</a><b>Your order</b></nav>
