@@ -1,0 +1,28 @@
+---
+cart: true
+---
+{{inject 'cancelButtonText' (lang 'common.cancel')}}
+{{#partial "page"}}
+{{inject 'invalidEntryMessage' (lang 'cart.invalid_entry_message')}}
+<nav class="grid crumbs" aria-label="Breadcrumb"><a href="{{urls.home}}">Home</a><b>Your order</b></nav>
+<main class="rf-bk" data-cart>
+<div class="grid" data-cart-status>{{> components/cart/status-messages}}</div>
+<div class="loadingOverlay"></div>
+{{#if cart.items.length}}
+<div class="grid bk">
+<div class="bk-m">
+{{> components/cart/page-title}}
+<div data-cart-content>{{> components/cart/content}}</div>
+<div class="bk-b"><a class="go go-b" href="/shop-all/"><svg class="ic ic-a" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 12h14.2M13.1 6.5 18.6 12l-5.5 5.5"/></svg>Keep shopping</a>{{#if customer}}<a class="go" href="/account.php?action=order_status">Order history <svg class="ic ic-a" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 12h14.2M13.1 6.5 18.6 12l-5.5 5.5"/></svg></a>{{/if}}</div>
+{{{region name="cart_content"}}}
+</div>
+<aside class="bk-a"><div data-cart-totals>{{> components/cart/totals}}</div>{{{region name="cart_below_totals"}}}</aside>
+</div>
+{{else}}
+<div class="grid bk"><div class="bk-m"><header class="bk-h"><h1>Your order</h1><p>{{lang 'cart.checkout.empty_cart'}}</p></header><div class="bk-b"><a class="go go-b" href="/shop-all/"><svg class="ic ic-a" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 12h14.2M13.1 6.5 18.6 12l-5.5 5.5"/></svg>Keep shopping</a></div>{{{region name="cart_content_empty"}}}</div></div>
+{{/if}}
+{{{snippet 'cart'}}}
+{{{region name="cart_bottom"}}}
+</main>
+{{/partial}}
+{{> layout/base}}

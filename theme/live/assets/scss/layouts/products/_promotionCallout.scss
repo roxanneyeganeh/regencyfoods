@@ -1,0 +1,60 @@
+// =============================================================================
+// PROMOTION CALLOUT (Featured Promotions)
+// =============================================================================
+
+// margin-bottom only — a margin-top doubles the sibling's and opens a 12px hole under the price.
+.promotionCallout {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0 0 $card-text-marginBottom;
+    padding: 0;
+}
+
+.promotionCallout--compact {
+    gap: spacing("eighth");
+}
+
+.promotionCallout--full {
+    gap: spacing("quarter");
+    margin-bottom: spacing("half");
+}
+
+// Cancels the 15px the bulk-pricing block carries below its last tier while reporting
+// margin-bottom: 0. :has() gates it because that space only exists when the tier table
+// renders; without the gate the callout is pulled into the price on every other product.
+.productView-info-bulkPricing:has(.productView-bulkPricing) + .promotionCallout--full {
+    margin-top: spacing("quarter") - spacing("half") - spacing("eighth");
+}
+
+.promotionCallout-item {
+    background-color: stencilColor("color_bg_featured_promotions");
+    border-radius: 2px;
+    color: stencilColor("color_text_featured_promotions");
+    display: inline-flex;
+    max-width: 100%;
+    padding: spacing("sixth") spacing("third");
+}
+
+.promotionCallout-text {
+    display: -webkit-box;
+    font-size: fontSize("smallest");
+    font-weight: $fontWeight-medium;
+    line-height: $lineHeight-smallest;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+.promotionCallout--full .promotionCallout-text {
+    font-size: fontSize("smaller");
+    line-height: $lineHeight-smaller;
+}
+
+.promotionCallout-more {
+    color: $color-greyDark;
+    font-size: fontSize("smallest");
+    line-height: $lineHeight-smallest;
+}

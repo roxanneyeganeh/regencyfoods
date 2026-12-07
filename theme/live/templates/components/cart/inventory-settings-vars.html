@@ -1,0 +1,7 @@
+{{!--
+    Hoist the cart inventory display settings into template vars: item-backorder renders inside
+    {{#each cart.items}}, where `../cart` resolves differently per caller.
+--}}
+{{#if cart.inventory_settings.show_quantity_on_hand}}{{assignVar "cartShowQtyOnHand" 1}}{{else}}{{assignVar "cartShowQtyOnHand" 0}}{{/if}}
+{{#if cart.inventory_settings.show_quantity_on_backorder}}{{assignVar "cartShowQtyBackordered" 1}}{{else}}{{assignVar "cartShowQtyBackordered" 0}}{{/if}}
+{{#if cart.inventory_settings.show_backorder_message}}{{assignVar "cartShowBackorderMessage" 1}}{{else}}{{assignVar "cartShowBackorderMessage" 0}}{{/if}}

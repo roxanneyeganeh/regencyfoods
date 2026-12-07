@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkpapathemes_kansha=self.webpackChunkpapathemes_kansha||[]).push([[810],{52810:(t,e,o)=>{function r(t,e){return r=Object.setPrototypeOf?Object.setPrototypeOf.bind():function(t,e){return t.__proto__=e,t},r(t,e)}o.r(e),o.d(e,{default:()=>n});var n=function(t){var e,o;function n(){return t.apply(this,arguments)||this}return o=t,(e=n).prototype=Object.create(o.prototype),e.prototype.constructor=e,r(e,o),n.prototype.onReady=function(){},n}(o(72488).Z)}}]);
+//# sourceMappingURL=theme-bundle.chunk.810.js.map

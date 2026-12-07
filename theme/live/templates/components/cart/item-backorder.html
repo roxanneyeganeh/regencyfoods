@@ -1,0 +1,66 @@
+{{!--
+    Ready-to-ship / backordered lines for one cart item and for each Product Pick List option that
+    carries its own stock. Rendered with the cart item as context; the display settings come from
+    components/cart/inventory-settings-vars.
+--}}
+{{#if stock_position}}
+    {{#all (getVar "cartShowQtyOnHand") stock_position.quantity_on_hand stock_position.quantity_backordered}}{{assignVar "showItemOnHand" 1}}{{else}}{{assignVar "showItemOnHand" 0}}{{/all}}
+    {{#all (getVar "cartShowQtyBackordered") stock_position.quantity_backordered}}{{assignVar "showItemBackordered" 1}}{{else}}{{assignVar "showItemBackordered" 0}}{{/all}}
+    {{#all (getVar "cartShowBackorderMessage") stock_position.backorder_message}}{{assignVar "showItemMessage" 1}}{{else}}{{assignVar "showItemMessage" 0}}{{/all}}
+
+    {{!-- Every note can be empty while `stock_position` exists, and CSS `:empty` will not collapse
+          the whitespace Handlebars leaves behind — so decide up front whether to open the container. --}}
+    {{#or (getVar "showItemOnHand") (getVar "showItemBackordered") (getVar "showItemMessage")}}{{assignVar "hasBackorderNote" 1}}{{else}}{{assignVar "hasBackorderNote" 0}}{{/or}}
+    {{#each options}}
+        {{#if linked_bundled_item.stock_position}}
+            {{#all (getVar "cartShowQtyOnHand") linked_bundled_item.stock_position.quantity_on_hand linked_bundled_item.stock_position.quantity_backordered}}{{assignVar "hasBackorderNote" 1}}{{/all}}
+            {{#all (getVar "cartShowQtyBackordered") linked_bundled_item.stock_position.quantity_backordered}}{{assignVar "hasBackorderNote" 1}}{{/all}}
+            {{#all (getVar "cartShowBackorderMessage") linked_bundled_item.stock_position.backorder_message}}{{assignVar "hasBackorderNote" 1}}{{/all}}
+        {{/if}}
+    {{/each}}
+
+    {{#if (getVar "hasBackorderNote")}}
+    <div class="cart-item-backorder">
+        {{#or (getVar "showItemOnHand") (getVar "showItemBackordered") (getVar "showItemMessage")}}
+            <div class="backorderNote backorderNote--main">
+                <span class="backorderNote-icon">{{> components/common/backorder-icon}}</span>
+                <div class="backorderNote-body">
+                    {{#if (getVar "showItemOnHand")}}
+                        <p class="backorderNote-line">{{lang 'products.quantity_on_hand' quantity=stock_position.quantity_on_hand}}</p>
+                    {{/if}}
+                    {{#if (getVar "showItemBackordered")}}
+                        <p class="backorderNote-line">{{lang 'products.quantity_backordered' quantity=stock_position.quantity_backordered}}</p>
+                    {{/if}}
+                    {{#if (getVar "showItemMessage")}}
+                        <p class="backorderNote-line">{{stock_position.backorder_message}}</p>
+                    {{/if}}
+                </div>
+            </div>
+        {{/or}}
+        {{#each options}}
+            {{#if linked_bundled_item.stock_position}}
+                {{#all (getVar "cartShowQtyOnHand") linked_bundled_item.stock_position.quantity_on_hand linked_bundled_item.stock_position.quantity_backordered}}{{assignVar "showOptionOnHand" 1}}{{else}}{{assignVar "showOptionOnHand" 0}}{{/all}}
+                {{#all (getVar "cartShowQtyBackordered") linked_bundled_item.stock_position.quantity_backordered}}{{assignVar "showOptionBackordered" 1}}{{else}}{{assignVar "showOptionBackordered" 0}}{{/all}}
+                {{#all (getVar "cartShowBackorderMessage") linked_bundled_item.stock_position.backorder_message}}{{assignVar "showOptionMessage" 1}}{{else}}{{assignVar "showOptionMessage" 0}}{{/all}}
+                {{#or (getVar "showOptionOnHand") (getVar "showOptionBackordered") (getVar "showOptionMessage")}}
+                    <div class="backorderNote backorderNote--option">
+                        <span class="backorderNote-icon">{{> components/common/backorder-icon variant="option"}}</span>
+                        <div class="backorderNote-body">
+                            <p class="backorderNote-title">{{name}}:</p>
+                            {{#if (getVar "showOptionOnHand")}}
+                                <p class="backorderNote-line">{{lang 'products.quantity_on_hand' quantity=linked_bundled_item.stock_position.quantity_on_hand}}</p>
+                            {{/if}}
+                            {{#if (getVar "showOptionBackordered")}}
+                                <p class="backorderNote-line">{{lang 'products.quantity_backordered' quantity=linked_bundled_item.stock_position.quantity_backordered}}</p>
+                            {{/if}}
+                            {{#if (getVar "showOptionMessage")}}
+                                <p class="backorderNote-line">{{linked_bundled_item.stock_position.backorder_message}}</p>
+                            {{/if}}
+                        </div>
+                    </div>
+                {{/or}}
+            {{/if}}
+        {{/each}}
+    </div>
+    {{/if}}
+{{/if}}

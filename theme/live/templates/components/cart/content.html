@@ -1,0 +1,27 @@
+{{> components/cart/inventory-settings-vars}}
+<ol class="bk-l" data-cart-quantity="{{cart.quantity}}">
+{{#each cart.items}}
+<li class="bk-r cart-item" data-item-row>
+<a class="bk-f" href="{{url}}">{{#if type '==' 'GiftCertificate'}}<img src="{{cdn ../../theme_settings.default_image_gift_certificate}}" alt="Gift certificate">{{else}}{{#if image}}<img src="{{getImage image '160x160'}}" alt="{{image.alt}}">{{else}}<img src="{{cdn ../../theme_settings.default_image_product}}" alt="{{name}}">{{/if}}{{/if}}</a>
+<div class="bk-d">
+<a class="bk-t" href="{{url}}">{{name}}</a>
+<p class="bk-mt">{{#if brand.name}}{{brand.name}}{{/if}}{{#if sku}}{{#if brand.name}} &middot; {{/if}}{{sku}}{{/if}}{{#or ../customer (unless ../settings.hide_price_from_guests) (if type '==' 'GiftCertificate')}}{{#or brand.name sku}} &middot; {{/or}}{{#if price_discounted}}<s>{{price.formatted}}</s> {{price_discounted.formatted}}{{else}}{{price.formatted}}{{/if}} each{{/or}}</p>
+{{#if release_date}}<p class="bk-mt">({{release_date}})</p>{{/if}}
+{{#if configurable_fields}}<dl class="bk-opt">{{#each configurable_fields}}<dt>{{name}}:</dt><dd>{{#if is_file}}<a href="/viewfile.php?prodfield={{../id}}&cartitem={{../../id}}">{{value}}</a>{{else}}{{> components/common/product-options}}{{/if}}</dd>{{/each}}</dl>{{/if}}
+{{#if options}}<dl class="bk-opt">{{#each options}}<dt>{{name}}:</dt><dd>{{#if is_file}}<a href="/viewfile.php?attributeId={{../id}}&cartitem={{../../id}}">{{value}}</a>{{else}}{{> components/common/product-options}}{{/if}}</dd>{{/each}}</dl>{{/if}}
+{{#or options configurable_fields}}<a class="bk-ch" href="#" data-item-edit="{{id}}" data-product-id="{{product_id}}" aria-label="{{lang 'products.change_product_options' name=name}}">{{lang 'cart.checkout.change'}}</a>{{/or}}
+{{#if type '==' 'GiftCertificate'}}<a class="bk-ch" href="{{edit_url}}">{{lang 'cart.checkout.change'}}</a>{{/if}}
+{{> components/cart/item-giftwrap this}}
+{{#if event_date}}<dl class="bk-opt"><dt>{{event_date.name}}</dt><dd>{{event_date.date}}</dd></dl>{{/if}}
+{{> components/cart/item-backorder}}
+</div>
+<div class="bk-q" data-stock="" data-pid="{{product_id}}">
+{{#if can_modify}}<button type="button" data-cart-update data-cart-itemid="{{id}}" data-action="dec" aria-label="{{lang 'products.quantity_decrease' name=name}}"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12h13.6"/></svg></button>{{/if}}
+<input class="form-input form-input--incrementTotal cart-item-qty-input" id="qty-{{id}}" name="qty-{{id}}" type="tel" value="{{quantity}}" data-quantity-min="{{min_purchase_quantity}}" data-quantity-max="{{max_purchase_quantity}}" data-quantity-min-error="{{lang 'products.quantity_min' quantity=min_purchase_quantity}}" data-quantity-max-error="{{lang 'products.quantity_max' quantity=max_purchase_quantity}}" min="1" pattern="[0-9]*" inputmode="numeric" data-cart-itemid="{{id}}" data-action="manualQtyChange" aria-label="Quantity for {{name}}" aria-live="polite"{{#unless can_modify}} disabled{{/unless}}>
+{{#if can_modify}}<button type="button" data-cart-update data-cart-itemid="{{id}}" data-action="inc" aria-label="{{lang 'products.quantity_increase' name=name}}"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.2v13.6M5.2 12h13.6"/></svg></button>{{/if}}
+</div>
+<p class="bk-p">{{#or ../customer (unless ../settings.hide_price_from_guests) (if type '==' 'GiftCertificate')}}{{#if total_discounted}}<s>{{total.formatted}}</s> {{total_discounted.formatted}}{{else}}{{total.formatted}}{{/if}}{{else}}{{> components/common/login-for-pricing}}{{/or}}</p>
+{{#or can_modify (if type '==' 'GiftCertificate')}}<a class="bk-x cart-remove" href="#" title="{{lang 'cart.remove'}}" aria-label="{{lang 'cart.remove'}} {{name}}" data-cart-itemid="{{id}}" data-confirm-delete="{{lang 'cart.confirm_delete'}}"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></a>{{else}}<span></span>{{/or}}
+</li>
+{{/each}}
+</ol>

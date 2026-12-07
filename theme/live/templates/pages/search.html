@@ -1,0 +1,41 @@
+---
+product_results:
+    limit: {{theme_settings.searchpage_products_per_page}}
+---
+{{#partial "head"}}
+{{#if pagination.product_results.previous}}<link rel="prev" href="{{pagination.product_results.previous}}">{{/if}}
+{{#if pagination.product_results.next}}<link rel="next" href="{{pagination.product_results.next}}">{{/if}}
+{{/partial}}
+{{#partial "page"}}
+<nav class="grid crumbs" aria-label="Breadcrumb"><a href="{{urls.home}}">Home</a><b>Search</b></nav>
+<div class="grid cat cat--search">
+<main class="cat-m cat-m--full">
+<div class="cat-h"><h1>{{#if forms.search.query}}Results for &ldquo;{{{sanitize forms.search.query}}}&rdquo;{{else}}Search{{/if}}</h1></div>
+{{#if forms.search.suggested_query}}<p class="rw-n">Did you mean <a href="{{forms.search.suggested_query.url}}"><b>{{forms.search.suggested_query.query}}</b></a>?</p>{{/if}}
+{{#if product_results.products}}
+<form class="cat-t" method="get" action="/search.php" data-cat-tools>
+<input type="hidden" name="search_query" value="{{forms.search.query}}">
+<span><b>{{pagination.product_results.total}}</b> lines</span>
+<label>Sort <select name="sort" data-auto-submit><option value="relevance">Relevance</option><option value="newest">Newest</option><option value="bestselling">Best selling</option><option value="priceasc">Price, low to high</option><option value="pricedesc">Price, high to low</option><option value="alphaasc">A&ndash;Z</option><option value="alphadesc">Z&ndash;A</option></select></label>
+</form>
+<ol class="lines">{{#each product_results.products}}<li class="ln">
+<a class="ln-fig" href="{{url}}"><img src="{{getImageSrcset image 1x='320w'}}" alt="{{image.alt}}" loading="lazy"></a>
+<div class="ln-d">
+<a class="ln-t" href="{{url}}">{{name}}</a>
+<p class="ln-m">{{#if brand.name}}{{brand.name}}{{/if}}{{#if sku}}{{#if brand.name}} &middot; {{/if}}{{sku}}{{/if}}</p>
+{{#unless out_of_stock}}<p class="ln-st">In stock</p>{{else}}<p class="ln-st low">Out of stock</p>{{/unless}}
+</div>
+<div class="ln-b">
+<div class="ln-p">{{#if price.non_sale_price_without_tax}}<s>{{price.non_sale_price_without_tax.formatted}}</s>{{/if}}<b>{{#if price.without_tax}}{{price.without_tax.formatted}}{{else}}{{price.with_tax.formatted}}{{/if}}</b>{{#if price.without_tax}}{{#if price.with_tax}}<i>{{price.with_tax.formatted}} inc. VAT</i>{{/if}}{{/if}}</div>
+<div class="ln-a">{{#if out_of_stock}}<span class="add is-oos">Out of stock</span>{{else}}<span class="stp" data-stock="{{stock_level}}" data-pid="{{id}}"><button type="button" data-d="-1" aria-label="One fewer">&#8722;</button><input type="number" min="1" value="1" aria-label="Quantity for {{name}}"><button type="button" data-d="1" aria-label="One more">+</button></span><a class="add" data-url="{{add_to_cart_url}}" href="{{add_to_cart_url}}">Add to Cart</a>{{/if}}</div>
+</div>
+</li>{{/each}}</ol>
+{{#or pagination.product_results.previous pagination.product_results.next}}{{> components/common/paginator pagination=pagination.product_results}}{{/or}}
+{{else}}
+<p class="rw-n">{{#if forms.search.query}}No products match &ldquo;{{{sanitize forms.search.query}}}&rdquo;. Try a shorter word, a brand or a SKU.{{else}}Type a product name, brand or SKU in the search box above.{{/if}}</p>
+{{/if}}
+{{{region name="search_below_content"}}}
+</main>
+</div>
+{{/partial}}
+{{> layout/base}}

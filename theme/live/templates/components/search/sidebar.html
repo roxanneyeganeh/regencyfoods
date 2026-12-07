@@ -1,0 +1,6 @@
+<nav>
+    <h2 class="is-srOnly">{{lang 'common.sidebar'}}</h2>
+    {{#if product_results.faceted_search_enabled}}
+        {{> components/faceted-search/index product_results}}
+    {{/if}}
+</nav>

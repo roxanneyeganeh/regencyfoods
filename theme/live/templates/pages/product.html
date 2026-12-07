@@ -1,0 +1,191 @@
+---
+products:
+    featured:
+        limit: 9
+product:
+    videos:
+        limit: 100
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: 6
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+shop_by_brand:
+    limit: {{theme_settings.sidebar_shop_by_brand}}
+blog:
+    recent_posts:
+        limit: {{theme_settings.homepage_blog_posts_count}}
+---
+{{#partial "hero"}}
+<div itemscope class="productView-scope rf rf-pp">
+<nav class="grid crumbs" aria-label="Breadcrumb">{{#each breadcrumbs}}{{#if url}}<a href="{{url}}">{{name}}</a>{{else}}<b>{{name}}</b>{{/if}}{{/each}}</nav>
+{{#each product.shipping_messages}}<div class="grid"><p class="ph">{{message}}</p></div>{{/each}}
+<div class="grid pd">
+<figure class="pd-f">
+<div class="pd-s">{{#if product.main_image}}<img src="{{getImage product.main_image "1280x1280"}}" alt="{{product.title}}">{{/if}}</div>
+{{#if product.images}}
+<ul class="pd-thumbs">{{#each product.images}}<li><button type="button" data-full="{{getImage this "1280x1280"}}" aria-pressed="{{#if @first}}true{{else}}false{{/if}}" aria-label="View image {{math @index "+" 1}}"><img src="{{getImage this "160x160"}}" alt="{{#if alt}}{{alt}}{{else}}{{../product.title}}{{/if}}" loading="lazy"></button></li>{{/each}}</ul>
+{{/if}}
+</figure>
+<div class="pd-b">
+<div class="pd-buy">
+<header class="pd-h">
+{{#if product.sku}}<p class="pd-sku">SKU <span>{{product.sku}}</span></p>{{/if}}
+<h1>{{product.title}}</h1>
+{{#if product.brand.name}}<p class="pd-u"><a href="{{product.brand.url}}">{{product.brand.name}}</a></p>{{/if}}
+<p class="pd-p"><b>{{#if product.price.without_tax}}{{product.price.without_tax.formatted}}{{else}}{{product.price.with_tax.formatted}}{{/if}}</b>{{#if product.price.without_tax}}{{#if product.price.with_tax}}<i>{{product.price.with_tax.formatted}} inc. VAT</i>{{/if}}{{/if}}</p>
+</header>
+{{#if product.bulk_discount_rates}}
+<table class="brk"><caption>Bulk buy</caption>{{#each product.bulk_discount_rates}}<tr><th>Order {{min}}{{#if max}}&ndash;{{max}}{{else}} or more{{/if}}</th><td>{{#if type '==' 'fixed'}}<b>{{discount.formatted}}</b> each{{else}}{{#if type '==' 'price'}}<b>{{discount.formatted}}</b> off each{{else}}<b>{{discount}}%</b> off each{{/if}}{{/if}}</td></tr>{{/each}}</table>
+<p class="brk-n">The bulk price is applied automatically in your basket once you reach that quantity.</p>
+{{/if}}
+<div class="pp-buy productView">
+<form class="form form--addToCart" method="post" action="{{product.cart_url}}" enctype="multipart/form-data" data-cart-item-add>
+                                <input type="hidden" name="action" value="add">
+                                <input type="hidden" name="product_id" value="{{product.id}}"/>
+
+                                <div class="papathemes-productView-optionsGrid">
+                                    {{#each product.customizations}}
+                                        {{{dynamicComponent 'components/products/customizations'}}}
+                                    {{/each}}
+                                    <div data-product-option-change>
+                                        {{#each product.options}}
+                                            {{{dynamicComponent 'components/products/options'}}}
+                                        {{/each}}
+                                    </div>
+                                </div>
+
+                                <div class="productView-qtyAddWrapper _addToCartVisibility{{#if theme_settings.productpage_sticky_addtocart}} _sticky{{/if}}" {{#unless product.can_purchase}}style="display:none"{{/unless}}>
+                                    {{#if product.show_quantity_input}}
+                                        <div class="form-field form-field--increments">
+                                            <label class="form-label form-label--alternate is-srOnly" for="qty[]">{{lang 'products.quantity'}}</label>
+                                            <div class="form-increment" data-quantity-change>
+                                                <button class="button button--icon" data-action="dec">
+                                                    <span class="is-srOnly">{{lang 'products.quantity_decrease' name=product.title}}</span>
+                                                    <i class="icon" aria-hidden="true">
+                                                        <svg>
+                                                            <use href="#icon-minus"/>
+                                                        </svg>
+                                                    </i>
+                                                </button>
+                                                <input class="form-input form-input--incrementTotal"
+                                                    id="qty[]"
+                                                    name="qty[]"
+                                                    type="tel"
+                                                    value="{{#if product.min_purchase_quantity}}{{product.min_purchase_quantity}}{{else}}1{{/if}}"
+                                                    data-quantity-min="{{product.min_purchase_quantity}}"
+                                                    data-quantity-max="{{product.max_purchase_quantity}}"
+                                                    min="1"
+                                                    pattern="[0-9]*"
+                                                    aria-live="polite">
+                                                <button class="button button--icon" data-action="inc">
+                                                    <span class="is-srOnly">{{lang 'products.quantity_increase' name=product.title}}</span>
+                                                    <i class="icon" aria-hidden="true">
+                                                        <svg>
+                                                            <use href="#icon-add"/>
+                                                        </svg>
+                                                    </i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    {{/if}}
+                                    {{#or customer (unless settings.hide_price_from_guests)}}
+                                        <div class="form-action form-action--addToCart">
+                                            {{#or product.price.with_tax product.price.without_tax}}
+                                                <div class="price-section">
+                                                    {{#if product.price.with_tax}}
+                                                        <span data-product-price-with-tax class="price price--withTax price--main">{{product.price.with_tax.formatted}}</span>
+                                                    {{else if product.price.without_tax}}
+                                                        <span data-product-price-without-tax class="price price--withoutTax price--main">{{product.price.without_tax.formatted}}</span>
+                                                    {{/if}}
+                                                </div>
+                                            {{/or}}
+                                            {{#unless product.can_purchase}}<button id="form-action-addToCart" class="button button--primary is-oos" type="button" disabled aria-disabled="true">Out of stock</button>{{else}}<button id="form-action-addToCart" data-wait-message="{{lang 'products.adding_to_cart'}}" class="button button--primary" type="submit">
+                                                {{#if product.pre_order}}{{lang 'products.pre_order'}}{{else}}{{lang 'products.add_to_cart'}}{{/if}}
+                                            </button>{{/unless}}
+                                        </div>
+                                        <div class="form-action form-action--addToCartExtra">
+                                            <div class="add-to-cart-wallet-buttons" data-add-to-cart-wallet-buttons>
+                                                {{> components/common/wallet-buttons}}
+                                            </div>
+                                            <button id="form-action-addToCartLater" class="button button--primary" type="button" style="display:none">
+                                                {{lang 'products.add_to_cart_later'}}
+                                            </button>
+                                        </div>
+                                        {{{snippet 'product_addtocart'}}}
+                                    {{/or}}
+                                </div>
+                                <div class="alertBox productAttributes-message" style="display:none">
+                                    <div class="alertBox-column alertBox-icon">
+                                        <icon glyph="ic-success" class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path></svg></icon>
+                                    </div>
+                                    <p class="alertBox-column alertBox-message"></p>
+                                </div>
+
+                                {{!-- Availability prompt, backordered quantity and store backorder message,
+                                      filled in by BackorderMessages. --}}
+                                {{#all product.show_backorder_availability_prompt product.available_to_sell product.available_for_backorder}}{{assignVar "showBackorderPrompt" 1}}{{else}}{{assignVar "showBackorderPrompt" 0}}{{/all}}
+                                <div class="productView-backorder">
+                                    <div class="backorderNote backorderNote--main" data-backorder-note{{#unless (getVar "showBackorderPrompt")}} style="display:none;"{{/unless}}>
+                                        <span class="backorderNote-icon">{{> components/common/backorder-icon}}</span>
+                                        <div class="backorderNote-body">
+                                            <p class="backorderNote-line" data-backorder-prompt{{#unless (getVar "showBackorderPrompt")}} style="display:none;"{{/unless}}>{{product.backorder_availability_prompt}}</p>
+                                            <p class="backorderNote-line" data-product-backordered style="display:none;">
+                                                <span data-qty-backordered-message></span>
+                                                <span data-backorder-message></span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <ul class="productView-picklistBackorder" data-picklist-backorder-list style="display:none;"></ul>
+                                    {{!-- Cloned by PicklistBackorder.buildIcon(). --}}
+                                    <span class="backorderNote-icon" data-backorder-option-icon style="display:none;">{{> components/common/backorder-icon variant="option"}}</span>
+                                </div>
+                            </form>
+</div>
+
+<div class="pd-x pd-x--in">
+<section><h2>Description</h2>{{#if product.description}}<div class="pd-about">{{{product.description}}}</div>{{/if}}</section>
+<section class="pd-nutsec" hidden><h2>Nutrition</h2><div class="pd-nut"></div>
+</div>
+<p class="ph"><a href="/wishlist.php?action=add&amp;product_id={{product.id}}">Add to Wish List</a></p>
+</div>
+</div>
+</section>
+</div>
+{{#if product.related_products}}
+<div class="grid"><section class="sect">
+<div class="sect-h"><h2>Bought with this</h2><a class="go" href="/shop-all/">All products</a></div>
+<ol class="lines">{{#each product.related_products}}<li class="ln">
+<a class="ln-fig" href="{{url}}"><img src="{{getImage this.image "320x320"}}" alt="{{name}}" loading="lazy"></a>
+<div class="ln-d"><a class="ln-t" href="{{url}}">{{name}}</a><p class="ln-m">{{#if brand.name}}{{brand.name}}{{/if}}{{#if sku}}{{#if brand.name}} &middot; {{/if}}{{sku}}{{/if}}</p></div>
+<div class="ln-b"><div class="ln-p"><b>{{#if price.without_tax}}{{price.without_tax.formatted}}{{else}}{{price.with_tax.formatted}}{{/if}}</b>{{#if price.without_tax}}{{#if price.with_tax}}<i>{{price.with_tax.formatted}} inc. VAT</i>{{/if}}{{/if}}</div>
+<div class="ln-a">{{#if out_of_stock}}<span class="add is-oos">Out of stock</span>{{else}}<span class="stp" data-stock="{{stock_level}}" data-pid="{{id}}"><button type="button" data-d="-1" aria-label="One fewer">&#8722;</button><input type="number" min="1" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></span><a class="add" data-url="{{add_to_cart_url}}" href="{{add_to_cart_url}}">Add to Cart</a>{{/if}}</div>
+</div></li>{{/each}}</ol>
+</section></div>
+{{/if}}
+{{#if product.similar_by_views}}
+<div class="grid"><section class="sect">
+<div class="sect-h"><h2>You may also like</h2><a class="go" href="/shop-all/">All products</a></div>
+<ol class="lines">{{#each product.similar_by_views}}<li class="ln">
+<a class="ln-fig" href="{{url}}"><img src="{{getImage this.image "320x320"}}" alt="{{name}}" loading="lazy"></a>
+<div class="ln-d"><a class="ln-t" href="{{url}}">{{name}}</a><p class="ln-m">{{#if brand.name}}{{brand.name}}{{/if}}{{#if sku}}{{#if brand.name}} &middot; {{/if}}{{sku}}{{/if}}</p></div>
+<div class="ln-b"><div class="ln-p"><b>{{#if price.without_tax}}{{price.without_tax.formatted}}{{else}}{{price.with_tax.formatted}}{{/if}}</b>{{#if price.without_tax}}{{#if price.with_tax}}<i>{{price.with_tax.formatted}} inc. VAT</i>{{/if}}{{/if}}</div>
+<div class="ln-a">{{#if out_of_stock}}<span class="add is-oos">Out of stock</span>{{else}}<span class="stp" data-stock="{{stock_level}}" data-pid="{{id}}"><button type="button" data-d="-1" aria-label="One fewer">&#8722;</button><input type="number" min="1" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></span><a class="add" data-url="{{add_to_cart_url}}" href="{{add_to_cart_url}}">Add to Cart</a>{{/if}}</div>
+</div></li>{{/each}}</ol>
+</section></div>
+{{else}}{{#if products.featured}}
+<div class="grid"><section class="sect">
+<div class="sect-h"><h2>You may also like</h2><a class="go" href="/shop-all/">All products</a></div>
+<ol class="lines">{{#each products.featured}}{{#if id '!==' ../product.id}}<li class="ln">
+<a class="ln-fig" href="{{url}}"><img src="{{getImage this.image "320x320"}}" alt="{{name}}" loading="lazy"></a>
+<div class="ln-d"><a class="ln-t" href="{{url}}">{{name}}</a><p class="ln-m">{{#if brand.name}}{{brand.name}}{{/if}}{{#if sku}}{{#if brand.name}} &middot; {{/if}}{{sku}}{{/if}}</p></div>
+<div class="ln-b"><div class="ln-p"><b>{{#if price.without_tax}}{{price.without_tax.formatted}}{{else}}{{price.with_tax.formatted}}{{/if}}</b>{{#if price.without_tax}}{{#if price.with_tax}}<i>{{price.with_tax.formatted}} inc. VAT</i>{{/if}}{{/if}}</div>
+<div class="ln-a">{{#if out_of_stock}}<span class="add is-oos">Out of stock</span>{{else}}<span class="stp" data-stock="{{stock_level}}" data-pid="{{id}}"><button type="button" data-d="-1" aria-label="One fewer">&#8722;</button><input type="number" min="1" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></span><a class="add" data-url="{{add_to_cart_url}}" href="{{add_to_cart_url}}">Add to Cart</a>{{/if}}</div>
+</div></li>{{/if}}{{/each}}</ol>
+</section></div>
+{{/if}}{{/if}}
+<div class="grid"><div class="pp-regions">{{{region name="product_below_content--global"}}}{{{region name="product_below_content"}}}</div></div>
+</div>
+{{/partial}}
+{{> layout/base}}

@@ -1,0 +1,25 @@
+<div class="sum">
+<h2>Your order</h2>
+<table class="tot">
+<tr><th>{{lang 'cart.checkout.subtotal'}}</th><td>{{#or customer (unless settings.hide_price_from_guests)}}{{cart.sub_total.formatted}}{{else}}{{> components/common/login-for-pricing}}{{/or}}</td></tr>
+{{#if cart.gift_wrapping_cost.value}}<tr><th>{{lang 'cart.checkout.gift_wrapping'}}</th><td>{{cart.gift_wrapping_cost.formatted}}</td></tr>{{/if}}
+{{#each cart.fees}}<tr><th>{{display_name}}</th><td>{{cost.formatted}}</td></tr>{{/each}}
+{{#each cart.taxes}}<tr><th>{{name}}</th><td>{{cost.formatted}}</td></tr>{{/each}}
+{{#if cart.discount.value}}<tr><th>{{lang 'cart.discount'}}</th><td>&minus;{{cart.discount.formatted}}</td></tr>{{/if}}
+{{#each cart.coupons}}<tr><th>{{lang 'cart.coupons.code_label' code=code}} <a class="sum-rm" href="{{remove_url}}">{{lang 'cart.coupons.remove'}}</a></th><td>{{discount.formatted}}</td></tr>{{/each}}
+{{#if settings.gift_certificates_enabled}}{{#each cart.gift_certificates}}<tr><th>{{lang 'cart.gift_certificates.code_label' code=code}} <a class="sum-rm" href="{{remove_url}}">{{lang 'cart.gift_certificates.remove'}}</a></th><td>{{used.formatted}}</td></tr>{{/each}}{{/if}}
+<tr class="tot-t"><th>{{lang 'cart.checkout.grand_total'}}</th><td class="cart-total-grandTotal">{{#or customer (unless settings.hide_price_from_guests)}}{{cart.grand_total.formatted}}{{else}}{{> components/common/login-for-pricing}}{{/or}}</td></tr>
+</table>
+{{#unless cart.coupons}}<div class="sum-cp cart-total--couponCode">{{> components/cart/coupon-input}}</div>{{/unless}}
+{{#if settings.gift_certificates_enabled}}<div class="sum-cp cart-total--giftCertificates">{{> components/cart/gift-certificate-input}}</div>{{/if}}
+{{#or customer (unless settings.hide_price_from_guests)}}
+{{#if cart.show_primary_checkout_button}}
+<div class="cart-actions"><a class="add add--wide" href="{{urls.checkout.single_address}}">Check out</a>{{#if cart.show_multiple_address_shipping}}<a class="sum-multi" href="{{urls.checkout.multiple_address}}">{{lang 'cart.preview.checkout_multiple'}}</a>{{/if}}</div>
+{{else}}
+<div class="cart-actions"><a class="add add--wide" href="{{urls.home}}">{{lang 'cart.continue_shopping'}}</a></div>
+{{/if}}
+{{else}}
+<div class="cart-actions"><a class="add add--wide" href="{{urls.auth.login}}">{{lang 'cart.login_to_checkout'}}</a></div>
+{{/or}}
+{{#if cart.additional_checkout_buttons}}<div data-cart-additional-checkout-buttons class="cart-additionalCheckoutButtons">{{> components/cart/additional-checkout-buttons}}</div>{{/if}}
+</div>

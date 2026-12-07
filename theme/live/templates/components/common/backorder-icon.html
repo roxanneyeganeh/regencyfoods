@@ -1,0 +1,9 @@
+{{!--
+    Note icon from the theme sprite (assets/icons → `grunt svgstore` → assets/img/icon-sprite.svg).
+    `variant="option"` draws the package for a Product Pick List option, otherwise the truck.
+--}}
+{{#if variant '===' 'option'}}
+    <svg class="backorderNote-glyph" aria-hidden="true" focusable="false"><use xlink:href="#icon-backorder-package"></use></svg>
+{{else}}
+    <svg class="backorderNote-glyph" aria-hidden="true" focusable="false"><use xlink:href="#icon-backorder-shipping"></use></svg>
+{{/if}}

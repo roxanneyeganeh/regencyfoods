@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ locale_name }}">
+<head>
+    <title>{{ head.title }}</title>
+    {{{ head.meta_tags }}}
+    {{{ head.config }}}
+
+    <link href="{{ head.favicon }}" rel="shortcut icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap">
+    <style>/*RF-EMPTY-V1*/
+body{font-family:"Libre Franklin","Franklin Gothic","Helvetica Neue",Helvetica,Arial,sans-serif;color:#12212E;background:#FFF;font-size:13px;line-height:20px;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased;margin:0;padding:32px}
+.Invoice{max-width:760px;margin:0 auto}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.018em;color:#12212E;margin:0 0 8px}
+h1{font-size:23px}
+.InvoiceTitle{font-size:23px;font-weight:700;letter-spacing:-.02em;margin:4px 0 20px}
+.InvoiceHeading{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#42525F;margin:22px 0 6px}
+a{color:#12212E}
+address{font-style:normal;color:#42525F}
+blockquote{margin:0;color:#42525F}
+ul{list-style:none;margin:0;padding:0}
+.AddressRow{display:flex;gap:48px;flex-wrap:wrap;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th{text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#42525F;border-bottom:1px solid #12212E;padding:8px 10px}
+td{border-bottom:1px solid #D9D6CC;padding:8px 10px;vertical-align:top}
+tfoot td{border-bottom:0;font-weight:700}
+.header-logo-image,.header-logo-image-unknown-size{max-height:42px;width:auto}
+.header-logo-text{font-size:23px;font-weight:800;letter-spacing:-.02em}
+@media print{body{padding:0}}
+    </style>
+    {{#block "head"}}{{/block}}
+</head>
+<body>
+    {{#block "page"}}{{/block}}
+</body>
+</html>

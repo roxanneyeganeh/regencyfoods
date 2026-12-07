@@ -1,0 +1,43 @@
+---
+products:
+    new:
+        limit: 6
+    featured:
+        limit: 12
+    top_sellers:
+        limit: 6
+---
+{{#partial "page"}}
+<main class="grid">
+<section class="lede">
+<div class="lede-l">
+<h1>Premium quality goods,<br>at your door tomorrow.</h1>
+<p class="lede-s">From everyday essentials to premium ingredients, we supply professional kitchens and home cooks across the UK, next day from our North London hub.</p>
+<div class="lede-cta"><a class="add add--big" href="/category/">Browse the whole range</a></div>
+<p class="proof"><a href="https://uk.trustpilot.com/review/regencyfoods.com" target="_blank" rel="noopener" aria-label="Read our reviews on Trustpilot" style="color:inherit;text-decoration:none;display:contents"><span class="stars"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg></span><b>4.9</b> out of 5 on Trustpilot <i>&middot;</i> 242 reviews <i>&middot;</i> 15,000+ trade customers</a></p>
+</div>
+<aside class="lede-p">
+<div class="lede-ph"><h2>Best sellers</h2><a class="go" href="/shop-all/?sort=bestselling">See all <svg class="ic ic-a" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.4 6.2 19.6 12l-6.2 5.8"/></svg></a></div>
+<ul class="mini">{{#each products.top_sellers}}<li class="mn"><a class="mn-f" href="{{url}}"><img src="{{getImageSrcset image 1x='160w'}}" alt="{{image.alt}}" loading="lazy"></a><div class="mn-d"><a class="mn-t" href="{{url}}">{{name}}</a><p class="mn-m">{{#if brand.name}}{{brand.name}}{{else}}{{sku}}{{/if}}</p></div><p class="mn-p"><b>{{#if price.without_tax}}{{price.without_tax.formatted}}{{else}}{{price.with_tax.formatted}}{{/if}}</b></p><div class="mn-a"><span class="stp" data-stock="{{stock_level}}" data-pid="{{id}}"><button type="button" data-d="-1" aria-label="One fewer">&#8722;</button><input type="number" min="1" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></span><a class="add" data-url="{{add_to_cart_url}}" href="{{add_to_cart_url}}">Add</a></div></li>{{/each}}</ul>
+<p class="lede-pf"><a href="/login.php">Sign in</a> to see your own order history and reorder in one click.</p>
+</aside>
+</section>
+<section class="sect">
+<div class="sect-h"><h2>Featured lines</h2><a class="go" href="/shop-all/?sort=featured">See all <svg class="ic ic-a" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.4 6.2 19.6 12l-6.2 5.8"/></svg></a></div>
+<div class="hrow-w">
+<button type="button" class="hrow-n" data-d="-1" aria-label="Scroll left"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.6 8.2 12l6.4 6.4"/></svg></button>
+<ul class="hrow">{{#each products.featured}}<li class="hc"><a class="hc-f" href="{{url}}"><img src="{{getImageSrcset image 1x='320w'}}" alt="{{image.alt}}" loading="lazy"></a><div class="hc-b"><a class="hc-t" href="{{url}}">{{name}}</a><p class="hc-m">{{#if brand.name}}{{brand.name}}{{else}}{{sku}}{{/if}}</p><p class="hc-p">{{#if price.without_tax}}{{price.without_tax.formatted}}{{else}}{{price.with_tax.formatted}}{{/if}}</p><div class="hc-a"><span class="stp" data-stock="{{stock_level}}" data-pid="{{id}}"><button type="button" data-d="-1" aria-label="One fewer">&#8722;</button><input type="number" min="1" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></span><a class="add" data-url="{{add_to_cart_url}}" href="{{add_to_cart_url}}">Add</a></div></div></li>{{/each}}</ul>
+<button type="button" class="hrow-n" data-d="1" aria-label="Scroll right"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 5.6 15.8 12l-6.4 6.4"/></svg></button>
+</div>
+</section>
+<section class="sect">
+<div class="sect-h"><h2>New in</h2><a class="go" href="/shop-all/?sort=newest">See all <svg class="ic ic-a" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.4 6.2 19.6 12l-6.2 5.8"/></svg></a></div>
+<ul class="mini">{{#each products.new}}<li class="mn"><a class="mn-f" href="{{url}}"><img src="{{getImageSrcset image 1x='160w'}}" alt="{{image.alt}}" loading="lazy"></a><div class="mn-d"><a class="mn-t" href="{{url}}">{{name}}</a><p class="mn-m">{{#if brand.name}}{{brand.name}}{{else}}{{sku}}{{/if}}</p></div><p class="mn-p"><b>{{#if price.without_tax}}{{price.without_tax.formatted}}{{else}}{{price.with_tax.formatted}}{{/if}}</b></p><div class="mn-a"><span class="stp" data-stock="{{stock_level}}" data-pid="{{id}}"><button type="button" data-d="-1" aria-label="One fewer">&#8722;</button><input type="number" min="1" value="1" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></span><a class="add" data-url="{{add_to_cart_url}}" href="{{add_to_cart_url}}">Add</a></div></li>{{/each}}</ul>
+</section>
+</main>
+{{/partial}}
+{{#and theme_settings.instantload is_ajax}}
+    {{> layout/instantload-base}}
+{{else}}
+    {{> layout/base}}
+{{/and}}

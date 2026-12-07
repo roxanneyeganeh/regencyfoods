@@ -1,0 +1,94 @@
+// ---------- Backorder notes ----------
+
+$backorderNote-main-fill: #eef3ff;
+$backorderNote-main-border: #dbe4fb;
+$backorderNote-main-accent: #3b5bdb;
+$backorderNote-main-badge: #dde5fd;
+
+$backorderNote-option-fill: #f1f8f3;
+$backorderNote-option-border: #d9ebe0;
+$backorderNote-option-accent: #2f9e5e;
+$backorderNote-option-badge: #d9ede1;
+
+.backorderNote {
+    align-items: center;
+    background-color: $backorderNote-main-fill;
+    border: 1px solid $backorderNote-main-border;
+    border-radius: $global-radius;
+    color: $color-textBase;
+    display: flex;
+    font-size: fontSize("smaller");
+    gap: spacing("half");
+    line-height: 1.5;
+    padding: spacing("third") spacing("half");
+    text-align: left;
+
+    + .backorderNote {
+        margin-top: spacing("third");
+    }
+}
+
+.backorderNote-icon {
+    align-items: center;
+    background-color: $backorderNote-main-badge;
+    border-radius: 50%;
+    color: $backorderNote-main-accent;
+    display: flex;
+    flex: 0 0 auto;
+    height: 40px;
+    justify-content: center;
+    width: 40px;
+}
+
+// The extra class outranks `.navUser-item svg { fill: ... }`, which paints these solid in the drawer.
+.backorderNote .backorderNote-glyph {
+    fill: none;
+    height: 22px;
+    stroke: currentColor;
+    width: 22px;
+}
+
+.backorderNote-body {
+    border-left: 1px solid $backorderNote-main-border;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-left: spacing("half");
+}
+
+.backorderNote-title {
+    font-weight: fontWeight("bold");
+    margin: 0;
+}
+
+.backorderNote-line {
+    margin: 0;
+
+    // :not(:empty) on both sides — a bare `span + span` leaves a dangling separator.
+    span:not(:empty) + span:not(:empty)::before {
+        content: " | ";
+    }
+}
+
+.backorderNote-qty {
+    color: $backorderNote-main-accent;
+    font-size: fontSize("base");
+    font-weight: fontWeight("bold");
+}
+
+.backorderNote--option {
+    background-color: $backorderNote-option-fill;
+    border-color: $backorderNote-option-border;
+
+    .backorderNote-icon {
+        background-color: $backorderNote-option-badge;
+        color: $backorderNote-option-accent;
+    }
+
+    .backorderNote-body {
+        border-left-color: $backorderNote-option-border;
+    }
+
+    .backorderNote-qty {
+        color: $backorderNote-option-accent;
+    }
+}

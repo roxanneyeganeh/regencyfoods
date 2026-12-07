@@ -1,0 +1,78 @@
+---
+category:
+    shop_by_price: true
+    products:
+        limit: {{theme_settings.categorypage_products_per_page}}
+shop_by_brand:
+    limit: {{theme_settings.sidebar_shop_by_brand}}
+---
+{{inject "categoryProductsPerPage" theme_settings.categorypage_products_per_page}}
+{{#partial "head"}}
+    {{#if pagination.category.previous}}
+        <link rel="prev" href="{{pagination.category.previous}}">
+    {{/if}}
+    {{#if pagination.category.next}}
+        <link rel="next" href="{{pagination.category.next}}">
+    {{/if}}
+{{/partial}}
+
+{{#partial "page"}}
+<nav class="grid crumbs" aria-label="Breadcrumb">{{#each breadcrumbs}}{{#if url}}<a href="{{url}}">{{name}}</a>{{else}}<b>{{name}}</b>{{/if}}{{/each}}</nav>
+<div class="grid cat">
+<aside class="side">
+{{#if category.subcategories}}
+<h2 class="side-h">{{category.name}}</h2>
+<ul class="side-l">{{#each category.subcategories}}<li><a href="{{url}}">{{name}}</a></li>{{/each}}</ul>
+{{/if}}
+{{#if category.shop_by_price}}
+<div class="fc"><h3>Price</h3><ul>{{#each category.shop_by_price}}<li><a class="{{#if selected}}on{{/if}}" href="{{url}}">{{display}}</a></li>{{/each}}</ul></div>
+{{/if}}
+{{#if brands}}
+<div class="fc"><h3>Brand</h3><ul>{{#each brands}}<li><a href="{{url}}">{{name}}</a></li>{{/each}}</ul></div>
+{{/if}}
+</aside>
+<main class="cat-m">
+<div class="cat-h">
+<h1>{{category.name}}</h1>
+{{#if category.description}}<div class="cat-d">{{{category.description}}}</div>{{/if}}
+</div>
+{{{region name="category_below_header--global"}}}{{{region name="category_below_header"}}}
+{{#if category.subcategories}}
+<section class="subcats">
+<ul class="tls">{{#each category.subcategories}}<li><a class="tl" href="{{url}}">{{#if image}}<img src="{{getImage image "500x500"}}" alt="{{name}}" loading="lazy">{{else}}<img src="{{cdn 'img/loading.svg'}}" alt="" aria-hidden="true" loading="lazy">{{/if}}<span>{{name}}</span></a></li>{{/each}}</ul>
+</section>
+{{/if}}
+{{#if category.products}}
+<form class="cat-t" method="get" action="" data-cat-tools>
+<span>{{#if pagination.category.total}}<b>{{pagination.category.total}}</b> lines{{#if category.products}} {{/if}}{{/if}}</span>
+<label>Sort <select name="sort" data-auto-submit><option value="featured">Featured</option><option value="newest">Newest</option><option value="best_selling">Best selling</option><option value="price_asc">Price, low to high</option><option value="price_desc">Price, high to low</option><option value="alpha_asc">A&ndash;Z</option><option value="alpha_desc">Z&ndash;A</option></select></label>
+
+</form>
+{{/if}}
+
+{{#if category.products}}
+<ol class="lines">{{#each category.products}}<li class="ln">
+<a class="ln-fig" href="{{url}}"><img src="{{getImageSrcset image 1x='320w'}}" alt="{{image.alt}}" loading="lazy"></a>
+<div class="ln-d">
+<a class="ln-t" href="{{url}}">{{name}}</a>
+<p class="ln-m">{{#if brand.name}}{{brand.name}}{{/if}}{{#if sku}}{{#if brand.name}} &middot; {{/if}}{{sku}}{{/if}}</p>
+{{#unless out_of_stock}}<p class="ln-st">In stock</p>{{else}}<p class="ln-st low">Out of stock</p>{{/unless}}
+</div>
+<div class="ln-b">
+<div class="ln-p">{{#if price.non_sale_price_without_tax}}<s>{{price.non_sale_price_without_tax.formatted}}</s>{{/if}}<b>{{#if price.without_tax}}{{price.without_tax.formatted}}{{else}}{{price.with_tax.formatted}}{{/if}}</b>{{#if price.without_tax}}{{#if price.with_tax}}<i>{{price.with_tax.formatted}} inc. VAT</i>{{/if}}{{/if}}</div>
+<div class="ln-a">{{#if out_of_stock}}<span class="add is-oos">Out of stock</span>{{else}}<span class="stp" data-stock="{{stock_level}}" data-pid="{{id}}"><button type="button" data-d="-1" aria-label="One fewer">&#8722;</button><input type="number" min="1" value="1" aria-label="Quantity for {{name}}"><button type="button" data-d="1" aria-label="One more">+</button></span><a class="add" data-url="{{add_to_cart_url}}" href="{{add_to_cart_url}}">Add to Cart</a>{{/if}}</div>
+</div>
+</li>{{/each}}</ol>
+{{#or pagination.category.previous pagination.category.next}}{{> components/common/paginator pagination=pagination.category}}{{/or}}
+{{else}}
+{{#unless category.subcategories}}<p class="rw-n">There are no products in this category yet.</p>{{/unless}}
+{{/if}}
+{{{region name="category_below_content--global"}}}{{{region name="category_below_content"}}}
+</main>
+</div>
+{{/partial}}
+{{#and theme_settings.instantload is_ajax}}
+    {{> layout/instantload-base}}
+{{else}}
+    {{> layout/base}}
+{{/and}}
