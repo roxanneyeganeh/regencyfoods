@@ -1,0 +1,101 @@
+        {{!-- RF-SEO-V1: structured data + social metadata. Product pages get Product/Offer JSON-LD from
+             components/products/schema (included in pages/product.html); BigCommerce already emits
+             Open Graph tags for products, so the social tags below are for every other page. --}}
+        <script type="application/ld+json" nonce="{{nonce}}">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": ["Organization", "WholesaleStore"],
+              "@id": "https://regencyfoods.com/#organization",
+              "name": "Regency Foods",
+              "legalName": "Regency Foods",
+              "url": "https://regencyfoods.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "{{getImage settings.store_logo.image '460x220'}}"
+              },
+              "image": "{{getImage settings.store_logo.image '460x220'}}",
+              "foundingDate": "1995",
+              "telephone": "+44 20 8208 1200",
+              "email": "office@regencyfoods.com",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2 Streakes Field Road",
+                "addressLocality": "London",
+                "postalCode": "NW2 7GD",
+                "addressCountry": "GB"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "London"
+              },
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+44 20 8208 1200",
+                "email": "office@regencyfoods.com",
+                "contactType": "sales",
+                "areaServed": "GB",
+                "availableLanguage": "en"
+              },
+              "sameAs": [
+                "https://www.instagram.com/regency_foods/",
+                "https://x.com/RegencyFoods",
+                "https://www.facebook.com/RegencyFoods/",
+                "https://uk.trustpilot.com/review/regencyfoods.com"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://regencyfoods.com/#website",
+              "url": "https://regencyfoods.com/",
+              "name": "Regency Foods",
+              "publisher": { "@id": "https://regencyfoods.com/#organization" },
+              "inLanguage": "en-GB",
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://regencyfoods.com/search.php?search_query={search_term_string}"
+                },
+                "query-input": "required name=search_term_string"
+              }
+            }
+            {{#if category}}
+            ,{
+              "@type": "CollectionPage",
+              "@id": "{{category.url}}#webpage",
+              "url": "{{category.url}}",
+              "name": {{{JSONstringify category.name}}},
+              "isPartOf": { "@id": "https://regencyfoods.com/#website" },
+              "about": { "@id": "https://regencyfoods.com/#organization" },
+              "inLanguage": "en-GB"
+            }
+            {{/if}}
+            {{#if brand}}
+            ,{
+              "@type": "CollectionPage",
+              "@id": "{{brand.url}}#webpage",
+              "url": "{{brand.url}}",
+              "name": {{{JSONstringify brand.name}}},
+              "isPartOf": { "@id": "https://regencyfoods.com/#website" },
+              "inLanguage": "en-GB"
+            }
+            {{/if}}
+          ]
+        }
+        </script>
+        {{#unless product}}
+        <meta property="og:site_name" content="Regency Foods">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{head.title}}">
+        <meta property="og:url" content="{{canonical_link}}">
+        <meta property="og:image" content="{{getImage settings.store_logo.image '1200x630'}}">
+        {{#if category.description}}<meta property="og:description" content="{{ellipsis (sanitize category.description) 200}}">{{/if}}
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:title" content="{{head.title}}">
+        {{/unless}}
+        {{#if product}}
+        <meta name="twitter:card" content="summary_large_image">
+        {{/if}}
+        {{!-- /RF-SEO-V1 --}}

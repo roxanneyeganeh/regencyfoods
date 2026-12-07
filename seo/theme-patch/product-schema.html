@@ -1,0 +1,2 @@
+<script type="application/ld+json" nonce="{{nonce}}">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{#each breadcrumbs}}{"@type":"ListItem","position":{{add @index 1}},"name":{{{JSONstringify name}}},"item":{{{JSONstringify (default url ../product.url)}}}}{{#unless @last}},{{/unless}}{{/each}}]}</script>
+{{> components/products/schema}}
