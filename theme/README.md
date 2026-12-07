@@ -6,7 +6,7 @@ pulled from BigCommerce's own file store (store 0evtp, theme version 911e1ad0-c7
 ## Emergency revert (fastest)
 
 BigCommerce admin → Storefront → Themes → theme library → **"LIVE BACKUP 2026-12-07 pre-SEO (do not edit)"** → Apply theme.
-That copy was made in BigCommerce at the same time as this commit and matches the tag `live-2026-12-07-pre-seo`.
+That copy was made in BigCommerce at the same time as this commit and matches the branch `backup/live-2026-12-07-pre-seo` (commit 5cc7e1d).
 
 ## Revert a single file
 
@@ -20,6 +20,6 @@ Storefront → Themes → Upload theme, then Apply.
 
 ## History
 
-| Tag | Date | What |
+| Branch | Date | What |
 | --- | --- | --- |
-| `live-2026-12-07-pre-seo` | 2026-12-07 | Live theme before any SEO changes. Includes stock, basket, coupon, checkout and out-of-stock fixes made 5–7 Dec 2026. |
+| `backup/live-2026-12-07-pre-seo` | 2026-12-07 | Live theme before any SEO changes. Includes stock, basket, coupon, checkout and out-of-stock fixes made 5–7 Dec 2026. |
