@@ -28,3 +28,4 @@ Storefront → Themes → Upload theme, then Apply.
 ## 2026-12-07 (post-SEO clean-ups, after commit 3bc3f5c)
 - `templates/pages/product.html`: `RF-H1-DEMOTE` script — demotes any `<h1>` inside the rendered product description (`.pd-about`) to `<h2>` in the browser. Display only; stored product descriptions untouched. (A server-side `replace` helper version was tried first and caused HTTP 500 on product pages for ~1 min; reverted.)
 - Admin (not in theme files): Cheese and Dairy category page title set to "Cheese and Dairy Wholesale | Regency Foods London"; Marketing→Banners "Where Quality Matters" set not visible; categories Shipping & Returns / Contact Us / About Us disabled (duplicate `-1` URLs out of sitemap).
+- 2026-12-08: new web page `/food-wholesaler-london/` (admin → Web Pages; content in `seo/pages/food-wholesaler-london.html`), title "Food Wholesaler London | Next-Day Delivery | Regency Foods". Footer "Regency" column in `base.html` links to it.
