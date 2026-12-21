@@ -1,0 +1,40 @@
+# C11 — Textwall (inverted dark colourway)
+
+The chosen packaging direction. Everything needed to rebuild the artwork and the
+renders lives here, so nothing depends on a working directory surviving.
+
+## Colourway
+Each pack is its own pale tint printed on its own dark ground.
+
+| pack | ground | tint |
+|---|---|---|
+| Almond | `#4A2A14` | `#F4C7A1` |
+| Pecan | `#5A1F2A` | `#E9A8A0` |
+| Pistachio | `#1E2F55` | `#BFD3E8` |
+
+## Rules this artwork obeys
+- The wordmark is **artwork**, never typed. "Regency" / "Regency Foods" is never set as text.
+- The window keeps the **original oval** — the shape of the logo's O. It is composited
+  through `window-mask-*.png`, which is unchanged from the original pack, so it cannot drift.
+- The descriptor text is the original wording, unchanged, and appears on every pack.
+- **No rule / horizontal line** anywhere on the pack.
+- Gussets carry no text.
+- "1 kg" appears once, in the circle — not repeated in the footer.
+- No green anywhere.
+
+## scripts/
+- `c11.py` — builds all nine pack textures. Fronts and backs are drawn as HTML and shot with
+  Playwright; the nut photo is composited through the original window mask afterwards; the
+  gussets are the original artwork recoloured, so the fold shading survives.
+- `scene.py` — the Blender pipeline (pack geometry, window material, rig helpers).
+- `art.py` — the art-direction stills: five background treatments across eight compositions.
+- `LibreFranklin.ttf` — the face the artwork is set in, vendored so a rebuild needs no network.
+
+Rebuild: `python3 scripts/c11.py`, then `blender-python scripts/art.py` (add `FINAL=True`
+for full resolution).
+
+## tex/
+The nine pack textures plus the window mask and shade maps, at the sizes `scene.py` expects.
+
+## stills/
+Art-direction previews. See the table in `art.py` for the backdrop values.
