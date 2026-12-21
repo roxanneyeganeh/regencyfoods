@@ -69,7 +69,7 @@ def sun(energy, rot, angle=0.9):
     return ob
 
 
-def loose_nuts(kind, n, spread, seed=3, z=0.0, exclude=None):
+def loose_nuts(kind, n, spread, seed=3, z=0.0, exclude=None, drift=False):
     """A drift of real nut geometry on the floor. Same meshes the pack is filled with."""
     rng = random.Random(seed)
     me = nut_mesh(kind, f'loose_{kind}')
@@ -78,15 +78,26 @@ def loose_nuts(kind, n, spread, seed=3, z=0.0, exclude=None):
     L = NUT_LEN[kind]
     made = 0
     while made < n:
-        x = rng.uniform(-spread[0], spread[0])
-        y = rng.uniform(-spread[1], spread[1])
+        if drift:
+            # piled against the pack rather than sprinkled evenly: density falls off with
+            # distance, and a second layer rides on the first near the base
+            x = rng.gauss(0, spread[0] * 0.46)
+            y = rng.gauss(-0.06, spread[1] * 0.40)
+            if abs(x) > spread[0] or abs(y) > spread[1]:
+                continue
+        else:
+            x = rng.uniform(-spread[0], spread[0])
+            y = rng.uniform(-spread[1], spread[1])
         if exclude and abs(x) < exclude[0] and abs(y) < exclude[1]:
             continue
         ob = bpy.data.objects.new(f'ln{made}', me)
         bpy.context.collection.objects.link(ob)
-        ob.location = (x, y, z + L * rng.uniform(0.14, 0.30))
+        lift = L * rng.uniform(0.12, 0.26)
+        if drift and rng.random() < 0.34:
+            lift += L * rng.uniform(0.30, 0.75)          # the layer riding on top
+        ob.location = (x, y, z + lift)
         ob.rotation_euler = (rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28))
-        s = rng.uniform(0.85, 1.15)
+        s = rng.uniform(0.62, 0.92) if drift else rng.uniform(0.85, 1.15)
         ob.scale = (s, s, s)
         ob.material_slots[0].link = 'OBJECT'
         ob.material_slots[0].material = rng.choice(mats)
@@ -120,9 +131,9 @@ def b2_colonnade():
     """Seven almonds in a receding row under a hard sun. The shadows are the composition."""
     wipe()
     cyc(hexlin(BONE))
-    sun(3.1, (56, 0, -34), angle=0.6)
-    _keyrig(90, 40, 30, fill_loc=(4.2, -2.4, 1.6), fill_size=(4.0, 4.0))
-    _sweep_lights(44, 20)
+    sun(6.4, (58, 0, -40), angle=0.35)
+    _keyrig(40, 22, 16, fill_loc=(4.2, -2.4, 1.6), fill_size=(4.0, 4.0))
+    _sweep_lights(26, 11)
     _world((0.88, 0.86, 0.82), 0.10)
     base = make_pack('almond')
     base.location = (-1.95, 0.0, 0)
@@ -172,18 +183,22 @@ def b4_stack():
     _sweep_lights(58, 24)
     _world((0.88, 0.86, 0.82), 0.09)
     lie = PACK_W * PACK_D * 0.52
-    order = ['pecan', 'almond', 'pistachio', 'pecan', 'pistachio', 'almond']
+    order = ['pistachio', 'pecan', 'almond', 'pistachio', 'pecan']
     made = {}
+    top = None
     for i, nut in enumerate(order):
         if nut in made:
             ob = clone(made[nut], (0, 0, 0))
         else:
             ob = make_pack(nut, center=True); made[nut] = ob
-        ob.location = (0.0 + (0.012 * (i % 2) - 0.006), 0.0, lie * 0.52 + i * lie * 0.56)
-        ob.rotation_euler = (math.radians(-90), 0, math.radians(-2 + (i % 3) * 2))
+        ob.location = (0.016 * (i % 2) - 0.008, 0.0, lie * 0.52 + i * lie * 0.58)
+        ob.rotation_euler = (math.radians(-90), 0, math.radians(-3 + (i % 3) * 3))
         ob.scale = (1.0, 0.52, 1.0)
-    _cam((0.95, -3.10, 0.80), (0.0, 0.0, 0.62), 95)
-    return _shot_render('B4-stack-bone', P54, 130, -0.42)
+        top = ob
+    # High three-quarter: 42 degrees above the top pack, so its face fills the upper half and
+    # the five coloured edges band away below it.
+    _cam((1.55, -2.60, 2.35), (0.0, 0.0, 0.72), 80)
+    return _shot_render('B4-stack-bone', P54, 130, -0.46)
 
 
 def b5_spill():
@@ -196,8 +211,8 @@ def b5_spill():
     _world((0.42, 0.26, 0.28), 0.08)
     ob = make_pack('pecan')
     ob.rotation_euler = (0, 0, math.radians(21))
-    loose_nuts('pecan', 460, (1.45, 0.85), seed=5, exclude=(0.30, 0.22))
-    _cam((0.70, -3.25, 0.62), (0.0, -0.10, 0.44), 92)
+    loose_nuts('pecan', 1500, (1.55, 0.95), seed=5, exclude=(0.26, 0.20), drift=True)
+    _cam((0.62, -4.15, 0.78), (0.0, -0.08, 0.50), 86)
     return _shot_render('B5-pecan-spill', P43, 140, -0.38)
 
 
