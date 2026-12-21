@@ -85,7 +85,7 @@ def mix(fg, bg, t):
     return '#%02X%02X%02X' % tuple(round(x * (1 - t) + y * t) for x, y in zip(a, b))
 
 
-def wall_stream(name, desc, n=150, seed=7):
+def wall_stream(name, desc, n=420, seed=7):
     """Mostly the nut's name; the descriptor is woven through it at uneven intervals, and set
     a shade deeper. Measured off the approved pack on rows carrying both words - so the
     lighting cancels - the descriptor runs at about 0.90/0.81/0.82 of the name's RGB, which
@@ -95,7 +95,7 @@ def wall_stream(name, desc, n=150, seed=7):
     # is what the nut is, not its name again
     toks, since = [DESC % desc], 0
     for _ in range(n - 1):
-        if since >= 5 and rnd.random() < 0.34:
+        if since >= 9 and rnd.random() < 0.30:
             toks.append(DESC % desc); since = 0
         else:
             toks.append(name.upper()); since += 1
@@ -130,7 +130,7 @@ def front_html(nut, over_only=False):
     .logo{{position:absolute;top:142px;left:50%;transform:translateX(-50%);width:646px}}
     .est{{position:absolute;top:296px;left:50%;transform:translateX(-50%);
          font-size:34px;font-weight:600;letter-spacing:.34em;color:#FFFFFF;opacity:.92}}
-    .wall{{position:absolute;top:430px;left:-66px;width:2470px;height:2130px;overflow:hidden;
+    .wall{{position:absolute;top:430px;left:-66px;width:5200px;height:2130px;overflow:hidden;
           font-size:172px;line-height:1.08;font-weight:800;letter-spacing:-.022em;
           word-spacing:.11em;text-transform:uppercase}}
     .wall em{{font-style:normal;color:{mix(c['fg'], c['bg'], 0.20)}}}
@@ -140,11 +140,11 @@ def front_html(nut, over_only=False):
        1402 at the right end - that notch is part of the logo's oval. The badge straddles
        the FLAT run, so the window edge crosses it as a straight line rather than a tight
        curve; sitting it over the notch is what made the arc through the middle. */
-    .kg{{position:absolute;right:425px;top:1315px;width:350px;height:350px;border-radius:50%;
+    .kg{{position:absolute;right:164px;top:1380px;width:320px;height:320px;border-radius:50%;
         background:{rgba(c['fg'], 0.82)};color:{c['bg']};display:flex;flex-direction:column;
         align-items:center;justify-content:center;gap:6px}}
-    .kg-n{{font-size:108px;font-weight:800;letter-spacing:-.03em;line-height:1}}
-    .kg-s{{font-size:28px;font-weight:600;letter-spacing:.11em}}
+    .kg-n{{font-size:100px;font-weight:800;letter-spacing:-.03em;line-height:1}}
+    .kg-s{{font-size:26px;font-weight:600;letter-spacing:.11em}}
     </style></head><body>{body}</body></html>'''
 
 

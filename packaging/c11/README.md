@@ -25,6 +25,10 @@ Each pack is its own pale tint printed on its own dark ground.
   mixed 20% back toward the pack's own ground. It is never the same colour as the name.
 - `est. 1995` comes from the logo artwork and is never set as type as well.
 - The aperture has NO keyline. It is a clean cut; a hairline round it crosses the 1 kg badge.
+- The 1 kg badge is 320px across with its centre at 82% of the width and 56% of the height,
+  measured off the approved pack front-on against the window's known texture coordinates.
+- The wall's text box wraps far wider than the pack (5200px on an 1800px panel) so no line
+  can end inside the visible width and leave a bare strip down the right edge.
 - The 1 kg badge is TRANSLUCENT (82%), straddling the window's top edge well inboard of its
   right end, so the wall letters and the nuts read faintly through it.
 
