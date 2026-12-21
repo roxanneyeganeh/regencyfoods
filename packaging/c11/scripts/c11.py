@@ -140,11 +140,11 @@ def front_html(nut, over_only=False):
        1402 at the right end - that notch is part of the logo's oval. The badge straddles
        the FLAT run, so the window edge crosses it as a straight line rather than a tight
        curve; sitting it over the notch is what made the arc through the middle. */
-    .kg{{position:absolute;right:174px;top:1392px;width:300px;height:300px;border-radius:50%;
+    .kg{{position:absolute;right:180px;top:1520px;width:340px;height:340px;border-radius:50%;
         background:{mix(c['fg'], '#FFFFFF', 0.08)};color:{c['bg']};display:flex;flex-direction:column;
         align-items:center;justify-content:center;gap:2px}}
-    .kg-n{{font-size:80px;font-weight:800;letter-spacing:-.03em;line-height:1}}
-    .kg-s{{font-size:20px;font-weight:600;letter-spacing:.11em}}
+    .kg-n{{font-size:90px;font-weight:800;letter-spacing:-.03em;line-height:1}}
+    .kg-s{{font-size:23px;font-weight:600;letter-spacing:.11em}}
     </style></head><body>{body}</body></html>'''
 
 

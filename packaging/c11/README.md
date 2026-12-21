@@ -32,7 +32,9 @@ Each pack is its own pale tint printed on its own dark ground.
 - The 1 kg badge is OPAQUE. Measured on the approved pack it reads the same over the dark
   wall as over the nuts, to within 1/255 - nothing shows through it. Its fill is the pack's
   tint lifted 8% toward white, which is the ~5% it sits brighter than the wall text beside it.
-- The badge is 300px across, centred at 82% of the width and 56% of the height.
+- The badge sits INSIDE the aperture, tucked into its top right: 340px across, centred at
+  (1450, 1690) in texture space, tangent to the oval's top edge and its right edge. It does
+  not overlap the printed wall.
 
 ## scripts/
 - `c11.py` — builds all nine pack textures. Fronts and backs are drawn as HTML and shot with
