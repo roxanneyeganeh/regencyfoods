@@ -21,6 +21,9 @@ Each pack is its own pale tint printed on its own dark ground.
 - Gussets carry no text.
 - "1 kg" appears once, in the circle — not repeated in the footer.
 - No green anywhere.
+- The descriptor woven into the wall is set a shade DEEPER than the nut name — the tint
+  mixed 20% back toward the pack's own ground. It is never the same colour as the name.
+- `est. 1995` comes from the logo artwork and is never set as type as well.
 
 ## scripts/
 - `c11.py` — builds all nine pack textures. Fronts and backs are drawn as HTML and shot with

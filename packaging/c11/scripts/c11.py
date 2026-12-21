@@ -70,15 +70,25 @@ def tinted_logo(hexcol, h=120):
 FACE = f"@font-face{{font-family:LF;src:url(data:font/ttf;base64,{b64(FONT)}) format('truetype');font-weight:100 900}}"
 
 
+def mix(fg, bg, t):
+    """Blend two hex colours; t is how far toward bg."""
+    a = [int(fg[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(bg[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#%02X%02X%02X' % tuple(round(x * (1 - t) + y * t) for x, y in zip(a, b))
+
+
 def wall_stream(name, desc, n=150, seed=7):
-    """Mostly the nut's name; the descriptor is woven through it at uneven intervals."""
+    """Mostly the nut's name; the descriptor is woven through it at uneven intervals, and set
+    a shade deeper. Measured off the approved pack on rows carrying both words - so the
+    lighting cancels - the descriptor runs at about 0.90/0.81/0.82 of the name's RGB, which
+    is the tint mixed a fifth of the way back into the pack's own ground."""
     rnd = random.Random(seed)
     # the approved pack opens on the descriptor, so the first thing read under the wordmark
     # is what the nut is, not its name again
     toks, since = [desc], 0
     for _ in range(n - 1):
         if since >= 5 and rnd.random() < 0.34:
-            toks.append(desc); since = 0
+            toks.append('<em>' + desc + '</em>'); since = 0
         else:
             toks.append(name.upper()); since += 1
     return ' '.join(toks)
@@ -109,6 +119,7 @@ def front_html(nut, over_only=False):
     .wall{{position:absolute;top:430px;left:-66px;width:2470px;height:2130px;overflow:hidden;
           font-size:172px;line-height:1.08;font-weight:800;letter-spacing:-.022em;
           word-spacing:.11em;text-transform:uppercase}}
+    .wall em{{font-style:normal;color:{mix(c['fg'], c['bg'], 0.20)}}}
     .foot{{position:absolute;left:92px;right:92px;bottom:104px;display:flex;
           justify-content:space-between;font-size:38px;font-weight:700;letter-spacing:.2em}}
     .kg{{position:absolute;right:126px;top:1255px;width:350px;height:350px;border-radius:50%;
