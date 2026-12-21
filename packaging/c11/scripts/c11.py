@@ -73,8 +73,10 @@ FACE = f"@font-face{{font-family:LF;src:url(data:font/ttf;base64,{b64(FONT)}) fo
 def wall_stream(name, desc, n=150, seed=7):
     """Mostly the nut's name; the descriptor is woven through it at uneven intervals."""
     rnd = random.Random(seed)
-    toks, since = [], 0
-    for _ in range(n):
+    # the approved pack opens on the descriptor, so the first thing read under the wordmark
+    # is what the nut is, not its name again
+    toks, since = [desc], 0
+    for _ in range(n - 1):
         if since >= 5 and rnd.random() < 0.34:
             toks.append(desc); since = 0
         else:
@@ -93,7 +95,6 @@ def front_html(nut, over_only=False):
     </div>'''
     body = circle if over_only else f'''
     <img class="logo" src="data:image/png;base64,{logo}">
-    <div class="est">EST. 1995</div>
     <div class="wall">{stream}</div>
     <div class="foot"><span>{c['desc']}</span><span>RESEALABLE PACK</span></div>'''
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -102,19 +103,19 @@ def front_html(nut, over_only=False):
     html,body{{width:1800px;height:2750px;overflow:hidden}}
     body{{background:{'transparent' if over_only else c['bg']};font-family:LF,Arial,sans-serif;
          color:{c['fg']};position:relative;-webkit-font-smoothing:antialiased}}
-    .logo{{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:620px}}
+    .logo{{position:absolute;top:142px;left:50%;transform:translateX(-50%);width:646px}}
     .est{{position:absolute;top:296px;left:50%;transform:translateX(-50%);
          font-size:34px;font-weight:600;letter-spacing:.34em;color:#FFFFFF;opacity:.92}}
-    .wall{{position:absolute;top:470px;left:-70px;width:2520px;height:2070px;overflow:hidden;
-          font-size:196px;line-height:.96;font-weight:800;letter-spacing:-.028em;
-          word-spacing:.06em;text-transform:uppercase}}
+    .wall{{position:absolute;top:430px;left:-66px;width:2470px;height:2130px;overflow:hidden;
+          font-size:172px;line-height:1.08;font-weight:800;letter-spacing:-.022em;
+          word-spacing:.11em;text-transform:uppercase}}
     .foot{{position:absolute;left:92px;right:92px;bottom:104px;display:flex;
           justify-content:space-between;font-size:38px;font-weight:700;letter-spacing:.2em}}
-    .kg{{position:absolute;right:150px;top:1300px;width:310px;height:310px;border-radius:50%;
+    .kg{{position:absolute;right:126px;top:1255px;width:350px;height:350px;border-radius:50%;
         background:{c['fg']};color:{c['bg']};display:flex;flex-direction:column;
         align-items:center;justify-content:center;gap:6px}}
-    .kg-n{{font-size:96px;font-weight:800;letter-spacing:-.03em;line-height:1}}
-    .kg-s{{font-size:26px;font-weight:600;letter-spacing:.11em}}
+    .kg-n{{font-size:108px;font-weight:800;letter-spacing:-.03em;line-height:1}}
+    .kg-s{{font-size:28px;font-weight:600;letter-spacing:.11em}}
     </style></head><body>{body}</body></html>'''
 
 
@@ -159,7 +160,6 @@ def back_html(nut):
     .kge i{{font-style:normal;font-size:52px;font-weight:400;padding-left:10px}}
     </style></head><body>
     <img class="logo" src="data:image/png;base64,{logo}">
-    <div class="est">EST. 1995</div>
     <div class="name">{c['name']}</div>
     <div class="desc">{c['desc']}</div>
     <div class="about">{k['about']}</div>
