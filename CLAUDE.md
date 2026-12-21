@@ -8,7 +8,9 @@ Work has been lost twice to the session container being replaced. The rule now:
 
 That means, every time:
 - Source files, generator scripts and the assets they need (fonts, masks) — not just outputs.
-- Anything the user approves gets an annotated tag so that exact state has a permanent name.
+- Anything the user approves gets a permanent named pointer so that exact state can always be
+  pulled back. **Use a branch, not a tag** — this remote refuses tag pushes with HTTP 403,
+  while branch pushes work. Name them `approved/<thing>` or `backup/<thing>`.
 - Anything that took render time or research time, even an intermediate.
 - Push immediately. A commit sitting unpushed in a container that can vanish is not saved.
 

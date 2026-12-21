@@ -1,5 +1,9 @@
 # C11 — Textwall (inverted dark colourway)
 
+**Approved 21 December 2026.** That exact state is on the branch `approved/packaging-c11`
+(commit `655f01f`). `main` moves on; that branch does not.
+
+
 The chosen packaging direction. Everything needed to rebuild the artwork and the
 renders lives here, so nothing depends on a working directory surviving.
 
