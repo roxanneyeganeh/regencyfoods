@@ -70,10 +70,20 @@ def sun(energy, rot, angle=0.9):
 
 
 def loose_nuts(kind, n, spread, seed=3, z=0.0, exclude=None, drift=False):
-    """A drift of real nut geometry on the floor. Same meshes the pack is filled with."""
+    """A drift of real nut geometry on the floor. UNUSED: nuts.py's meshes are built to sit
+    behind glossy film at pack scale, and strewn across a floor at any density or colour they
+    read as coffee beans. Kept because the scatter is reusable if better geometry turns up."""
     rng = random.Random(seed)
     me = nut_mesh(kind, f'loose_{kind}')
     mats = nut_materials(kind)
+    if drift:
+        for m in mats:
+            b = m.node_tree.nodes['Principled BSDF']
+            c = b.inputs['Base Color'].default_value
+            b.inputs['Base Color'].default_value = (c[0] * 0.56, c[1] * 0.46, c[2] * 0.44, 1)
+            b.inputs['Roughness'].default_value = 0.74
+            if 'Specular IOR Level' in b.inputs:
+                b.inputs['Specular IOR Level'].default_value = 0.16
     me.materials.clear(); me.materials.append(mats[0])
     L = NUT_LEN[kind]
     made = 0
@@ -97,7 +107,7 @@ def loose_nuts(kind, n, spread, seed=3, z=0.0, exclude=None, drift=False):
             lift += L * rng.uniform(0.30, 0.75)          # the layer riding on top
         ob.location = (x, y, z + lift)
         ob.rotation_euler = (rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28))
-        s = rng.uniform(0.62, 0.92) if drift else rng.uniform(0.85, 1.15)
+        s = rng.uniform(0.44, 0.70) if drift else rng.uniform(0.85, 1.15)
         ob.scale = (s, s, s)
         ob.material_slots[0].link = 'OBJECT'
         ob.material_slots[0].material = rng.choice(mats)
@@ -197,23 +207,33 @@ def b4_stack():
         top = ob
     # High three-quarter: 42 degrees above the top pack, so its face fills the upper half and
     # the five coloured edges band away below it.
-    _cam((1.55, -2.60, 2.35), (0.0, 0.0, 0.72), 80)
+    _cam((1.38, -2.30, 2.08), (0.0, 0.0, 0.46), 86)
     return _shot_render('B4-stack-bone', P54, 130, -0.46)
 
 
-def b5_spill():
-    """One pecan pack standing in a drift of its own contents. Real nut geometry, same meshes
-    that go behind the window, so the shadows between them are rendered rather than painted."""
+def b5_bank():
+    """Fifteen packs, five across and three deep, colour-striped by column, shot low so they
+    tower. The loose-nut version of this shot was cut: nuts.py's geometry is built to sit
+    behind glossy film at pack scale and reads as coffee beans strewn across a floor."""
     wipe()
-    cyc(hexlin(TONAL['pecan']))
-    _keyrig(310, 54, 62, fill_loc=(4.4, -2.6, 1.5), fill_size=(4.0, 4.0))
-    _sweep_lights(38, 15)
-    _world((0.42, 0.26, 0.28), 0.08)
-    ob = make_pack('pecan')
-    ob.rotation_euler = (0, 0, math.radians(21))
-    loose_nuts('pecan', 1500, (1.55, 0.95), seed=5, exclude=(0.26, 0.20), drift=True)
-    _cam((0.62, -4.15, 0.78), (0.0, -0.08, 0.50), 86)
-    return _shot_render('B5-pecan-spill', P43, 140, -0.38)
+    cyc(hexlin(GRAPHITE))
+    _keyrig(340, 60, 72, fill_loc=(5.2, -3.2, 1.6), fill_size=(5.2, 5.2))
+    _sweep_lights(30, 12)
+    _world((0.32, 0.32, 0.34), 0.06)
+    order = ['almond', 'pecan', 'pistachio', 'pecan', 'almond']
+    made = {}
+    for c, nut in enumerate(order):
+        for r in range(3):
+            if nut in made:
+                ob = clone(made[nut], (0, 0, 0))
+            else:
+                ob = make_pack(nut); made[nut] = ob
+            ob.location = (-1.44 + c * 0.72, 0.84 - r * 0.70, 0)
+            ob.rotation_euler = (0, 0, math.radians(0))
+    # Low enough that the front rank towers and the two behind it show only their shoulders
+    # and the top of the wall type, which is what makes the bank read as deep.
+    _cam((0.0, -4.55, 0.74), (0.0, 0.10, 0.60), 76)
+    return _shot_render('B5-bank-graphite', P43, 130, -0.30)
 
 
 def b6_checker():
@@ -322,7 +342,7 @@ def b10_trio_tonal():
 
 
 ART = {'b1': b1_wall, 'b2': b2_colonnade, 'b3': b3_shingles, 'b4': b4_stack,
-       'b5': b5_spill, 'b6': b6_checker, 'b7': b7_cascade, 'b8': b8_monolith,
+       'b5': b5_bank, 'b6': b6_checker, 'b7': b7_cascade, 'b8': b8_monolith,
        'b9': b9_horizon, 'b10': b10_trio_tonal}
 
 for k in (sys.argv[1:] or list(ART)):
