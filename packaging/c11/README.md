@@ -123,3 +123,24 @@ Two craft changes sit behind all ten and should carry into any future render:
 
 D1 horizon · D2 split · D3 triptych · D4 tone on tone · D5 off-centre · D6 low horizon ·
 D7 stand and lie · D8 heap · D9 row and shadow · D10 diagonal
+
+## Art direction, fourth pass — staged
+
+`C11-staged.png`, from `scripts/art5.py`. Plinths, props, coloured gels and gobos, after the
+flat-field set was judged too safe. Matte film and flat fields carry over; everything else
+here is set building.
+
+F1 gels on stone · F2 slat light · F3 halo · F4 stepped plinths · F5 lit glass ·
+F6 steel disc · F7 sphere still life · F8 drape · F9 neon strip · F10 column
+
+Staging kit in `art5.py`, reusable: `box`, `cylinder`, `sphere`, `torus`, `glassmat`,
+`emit`, `slats`. Two things worth knowing before reusing them:
+
+- A gobo must be invisible to camera rays or it simply stands in front of the lens.
+  `slats()` sets `visible_camera`, `visible_diffuse` and `visible_glossy` to False.
+- A strong key straight onto the window pane blows it to white, because the pane is the one
+  glossy part of the pack. Keep keys under about 200W where the pane faces the light, or
+  move the light off axis.
+
+An arch built from box segments stair-steps at any segment count; it was dropped for the
+steel disc rather than patched further.
