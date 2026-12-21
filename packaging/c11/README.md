@@ -24,6 +24,9 @@ Each pack is its own pale tint printed on its own dark ground.
 - The descriptor woven into the wall is set a shade DEEPER than the nut name — the tint
   mixed 20% back toward the pack's own ground. It is never the same colour as the name.
 - `est. 1995` comes from the logo artwork and is never set as type as well.
+- The aperture has NO keyline. It is a clean cut; a hairline round it crosses the 1 kg badge.
+- The 1 kg badge is TRANSLUCENT (82%), straddling the window's top edge well inboard of its
+  right end, so the wall letters and the nuts read faintly through it.
 
 ## scripts/
 - `c11.py` — builds all nine pack textures. Fronts and backs are drawn as HTML and shot with

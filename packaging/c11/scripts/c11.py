@@ -56,6 +56,11 @@ def b64(path):
     return base64.b64encode(open(path, 'rb').read()).decode()
 
 
+def rgba(hexcol, a):
+    r, g, b = (int(hexcol[i:i + 2], 16) for i in (1, 3, 5))
+    return f'rgba({r},{g},{b},{a})'
+
+
 def tinted_logo(hexcol, h=120):
     """The wordmark is artwork, never typed. Recoloured, alpha kept."""
     im = Image.open(LOGO).convert('RGBA')
@@ -131,8 +136,12 @@ def front_html(nut, over_only=False):
     .wall em{{font-style:normal;color:{mix(c['fg'], c['bg'], 0.20)}}}
     .foot{{position:absolute;left:92px;right:92px;bottom:104px;display:flex;
           justify-content:space-between;font-size:38px;font-weight:700;letter-spacing:.2em}}
-    .kg{{position:absolute;right:126px;top:1255px;width:350px;height:350px;border-radius:50%;
-        background:{c['fg']};color:{c['bg']};display:flex;flex-direction:column;
+    /* The aperture's top edge is flat at y=1497 from x=600 to x=1300, then steps up to
+       1402 at the right end - that notch is part of the logo's oval. The badge straddles
+       the FLAT run, so the window edge crosses it as a straight line rather than a tight
+       curve; sitting it over the notch is what made the arc through the middle. */
+    .kg{{position:absolute;right:425px;top:1315px;width:350px;height:350px;border-radius:50%;
+        background:{rgba(c['fg'], 0.82)};color:{c['bg']};display:flex;flex-direction:column;
         align-items:center;justify-content:center;gap:6px}}
     .kg-n{{font-size:108px;font-weight:800;letter-spacing:-.03em;line-height:1}}
     .kg-s{{font-size:28px;font-weight:600;letter-spacing:.11em}}
@@ -246,12 +255,6 @@ def compose_front(nut, base_png, over_png):
     field = Image.new('RGB', mask.size, c['bg'])
     field.paste(fit_cover(nutsim, (x1 - x0, y1 - y0)), (int(x0), int(y0)))
     base.paste(field, (0, 0), hard)
-
-    # a hairline of the pack's own tint around the aperture, as the original had
-    a = (m > 128).astype(np.uint8)
-    edge = Image.fromarray(a * 255).filter(ImageFilter.MaxFilter(9))
-    ring = Image.fromarray((np.array(edge) > 128).astype(np.uint8) * 255 - a * 255)
-    base.paste(Image.new('RGB', mask.size, c['fg']), (0, 0), ring)
 
     over = Image.open(over_png).convert('RGBA').resize(mask.size, Image.LANCZOS)
     base.paste(over, (0, 0), over)
