@@ -127,17 +127,17 @@ def c3_shadow_pattern():
     The packs sit in the bottom third; the picture is the five parallel shadows."""
     wipe()
     hard_set(wall_colour=BONE, floor_colour=BONE, wall_y=5.5, high=8.0)
-    sun(7.6, (62, 0, -64), angle=0.25)
-    _keyrig(26, 14, 10, fill_loc=(4.6, -3.0, 2.0), fill_size=(5.0, 5.0))
-    _world((0.86, 0.84, 0.80), 0.09)
+    sun(9.5, (75, 0, -34), angle=0.2)
+    _keyrig(9, 5, 4, fill_loc=(4.6, -3.0, 2.0), fill_size=(5.0, 5.0))
+    _world((0.86, 0.84, 0.80), 0.030)
     base = make_pack('almond')
-    base.location = (-1.86, 0.0, 0)
+    base.location = (-2.01, 0.0, 0)
     base.rotation_euler = (0, 0, math.radians(12))
-    for i, nut in enumerate(['pecan', 'pistachio', 'pecan', 'almond']):
-        ob = make_pack(nut) if nut != 'almond' else clone(base, (0, 0, 0))
-        ob.location = (-1.86 + (i + 1) * 0.93, 0.0, 0)
+    for i, nut in enumerate(['pecan', 'pistachio', 'pecan']):
+        ob = make_pack(nut)
+        ob.location = (-2.01 + (i + 1) * 1.34, 0.0, 0)
         ob.rotation_euler = (0, 0, math.radians(12))
-    _cam((0.0, -3.30, 3.45), (0.0, 0.62, 0.0), 58)
+    _cam((0.0, -5.60, 2.45), (0.0, 1.15, 0.06), 46)
     return _shot_render('C3-shadow-pattern', P43, 150, -0.44)
 
 
@@ -147,7 +147,7 @@ def c4_skyline():
     wipe()
     hard_set(wall_colour=INK, floor_colour=INK, floor_rough=0.55, floor_spec=0.4,
              wall_y=3.4, high=8.0)
-    _keyrig(300, 26, 54, fill_loc=(4.8, -2.8, 1.4), fill_size=(4.4, 4.4))
+    _keyrig(360, 40, 70, fill_loc=(4.8, -2.8, 1.4), fill_size=(4.4, 4.4))
     area_light('rim', (1.6, 2.6, 2.2), (math.radians(-54), 0, math.radians(26)), (2.0, 3.0), 300)
     _world((0.16, 0.16, 0.18), 0.04)
     lie = PACK_W * PACK_D * 0.52
@@ -163,8 +163,8 @@ def c4_skyline():
             ob.location = (-1.46 + col * 0.73, 0.0, lie * 0.52 + i * lie * 0.58)
             ob.rotation_euler = (math.radians(-90), 0, math.radians(-2 + (i % 3) * 2))
             ob.scale = (1.0, 0.52, 1.0)
-    _cam((0.0, -4.30, 0.28), (0.0, 0.0, 0.46), 76)
-    return _shot_render('C4-skyline-ink', PWIDE, 140, -0.24)
+    _cam((0.0, -5.60, 0.50), (0.0, 0.0, 0.66), 58)
+    return _shot_render('C4-skyline-ink', P43, 140, -0.08)
 
 
 def c5_mirror():
@@ -199,10 +199,10 @@ def c6_colour_chart():
             ob = clone(made[nut], (0, 0, 0))
         else:
             ob = make_pack(nut, center=True); made[nut] = ob
-        ob.location = (-0.90 + c * 0.90, 0.90 - r * 0.90, lie * 0.5)
+        ob.location = (-0.86 + c * 0.86, 1.16 - r * 1.16, lie * 0.5)
         ob.rotation_euler = (math.radians(-90), 0, 0)
         ob.scale = (1.0, 0.52, 1.0)
-    cam = bpy.data.cameras.new('cam'); cam.type = 'ORTHO'; cam.ortho_scale = 3.08
+    cam = bpy.data.cameras.new('cam'); cam.type = 'ORTHO'; cam.ortho_scale = 3.62
     cob = bpy.data.objects.new('cam', cam); cob.location = (0.0, 0.0, 7.0)
     bpy.context.collection.objects.link(cob); bpy.context.scene.camera = cob
     return _shot_render('C6-colour-chart', PSQ, 140, -1.02)
@@ -217,7 +217,7 @@ def c7_macro_seal():
     _world((0.42, 0.33, 0.26), 0.07)
     ob = make_pack('almond')
     ob.rotation_euler = (0, 0, math.radians(24))
-    _cam((0.52, -1.42, 1.12), (-0.02, 0.0, 0.88), 135, fstop=3.2, focus=ob)
+    _cam((0.46, -1.26, 1.30), (-0.02, 0.0, 0.965), 105, fstop=3.2, focus=ob)
     return _shot_render('C7-macro-seal', PSQ, 170, -0.38)
 
 

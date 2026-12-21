@@ -83,3 +83,25 @@ Backdrop values: bone `#EDE7DD`, graphite `#2B2B2E`, stone `#B3AC9E`, ink `#1010
 tonal almond `#6E4228`, tonal pecan `#7A2E3B`, tonal pistachio `#2C4473`.
 
 These are previews at half resolution, for choosing a direction. Final renders come after.
+
+## Art direction, second pass
+
+The first ten were ten lighting setups on a seamless sweep. `C11-ten-directions-v2.png` is
+the replacement: ten pictures built on an idea each, several using no sweep at all.
+
+| # | direction | still |
+|---|---|---|
+| 01 | Type overspill — backdrop printed with the pack's own wall | C1-type-overspill |
+| 02 | Colour field — flat pale over flat dark, hard horizon | C2-colour-field |
+| 03 | Shadow rake — sun 16° up, shadows 3.5× pack height | C3-shadow-pattern |
+| 04 | Skyline — five stacks of different heights, floor level | C4-skyline-ink |
+| 05 | Mirror — polished floor, pack and reflection | C5-mirror-ink |
+| 06 | Colour chart — nine on a grid, orthographic, flat lit | C6-colour-chart |
+| 07 | Macro: seal — crimp, shoulder, film | C7-macro-seal |
+| 08 | Scale — one pack small under a large field of its own colour | C8-scale-tonal |
+| 09 | Tumble — eight dropped in a heap, from above | C9-tumble-bone |
+| 10 | Split light — split wall, one warm side and one cool | C10-split-light |
+
+`wallbg.py` builds the type-overspill backdrops (`tex/bg-wall-*.png`) from the same stream,
+tints and typeface as the pack, so the wall behind and the wall on the pack cannot drift
+apart.
