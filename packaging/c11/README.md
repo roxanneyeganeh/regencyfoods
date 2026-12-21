@@ -33,8 +33,8 @@ Each pack is its own pale tint printed on its own dark ground.
   wall as over the nuts, to within 1/255 - nothing shows through it. Its fill is the pack's
   tint lifted 8% toward white, which is the ~5% it sits brighter than the wall text beside it.
 - The badge sits INSIDE the aperture, tucked into its top right: 340px across, centred at
-  (1450, 1690) in texture space, tangent to the oval's top edge and its right edge. It does
-  not overlap the printed wall.
+  (1450, 1570) in texture space, crossing the aperture's top edge at its right end. It does
+  sit mostly in the nuts, with its top on the wall.
 
 ## scripts/
 - `c11.py` — builds all nine pack textures. Fronts and backs are drawn as HTML and shot with
