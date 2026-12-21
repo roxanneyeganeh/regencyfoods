@@ -56,3 +56,30 @@ The nine pack textures plus the window mask and shade maps, at the sizes `scene.
 
 ## stills/
 Art-direction previews. See the table in `art.py` for the backdrop values.
+
+## Art direction
+
+`C11-ten-directions.png` is the contact sheet: ten approaches, one hero still each.
+`stills/` holds all eighteen renders at preview resolution.
+
+| # | direction | still |
+|---|---|---|
+| 01 | Studio bone | A1-trio-bone |
+| 02 | Hard sun | B2-almond-colonnade |
+| 03 | Graphite | A2-pecan-graphite |
+| 04 | Ink, rim-lit | A5-pistachio-ink |
+| 05 | Tonal monochrome | A8-pistachio-tonal |
+| 06 | Warm stone | A7-row-stone |
+| 07 | Overhead flat lay | B3-shingles-stone |
+| 08 | Retail repetition | B1-pecan-wall |
+| 09 | Architectural crop | B8-almond-monolith |
+| 10 | Poster, negative space | B9-horizon-bone |
+
+The other eight stills are second examples within those directions: A3 and B6 (flat lay),
+A4 (tonal macro), A6 (bone pair), B4 (stack), B5 (bank), B7 (cascade into the dark),
+B10 (tonal pairs).
+
+Backdrop values: bone `#EDE7DD`, graphite `#2B2B2E`, stone `#B3AC9E`, ink `#101012`,
+tonal almond `#6E4228`, tonal pecan `#7A2E3B`, tonal pistachio `#2C4473`.
+
+These are previews at half resolution, for choosing a direction. Final renders come after.
