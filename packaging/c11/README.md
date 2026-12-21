@@ -105,3 +105,21 @@ the replacement: ten pictures built on an idea each, several using no sweep at a
 `wallbg.py` builds the type-overspill backdrops (`tex/bg-wall-*.png`) from the same stream,
 tints and typeface as the pack, so the wall behind and the wall on the pack cannot drift
 apart.
+
+## Art direction, third pass — the one to build on
+
+`C11-flat-fields.png`. Narrowed to the family that worked (08, 09, 10 of the second pass):
+flat colour fields, hard blocking, no sweep.
+
+Two craft changes sit behind all ten and should carry into any future render:
+
+- **The film is matte.** It was roughness 0.30 with a clearcoat, which under any light turns
+  the face into a soft mirror, flattens the typography and washes the ground colour. It now
+  runs at 0.66 with the coat off. The window pane stays glossy at 0.09, because that part
+  really is a plastic sheet. `art4.matte()` does this; call it on every pack.
+- **Backgrounds are emissive**, at strength `2 ** -exposure`, so a field renders as exactly
+  its own hex value edge to edge instead of carrying a lighting gradient and a vignette.
+  `art4.flat_mat()`. Floors stay lit, so the pack still casts a real contact shadow.
+
+D1 horizon · D2 split · D3 triptych · D4 tone on tone · D5 off-centre · D6 low horizon ·
+D7 stand and lie · D8 heap · D9 row and shadow · D10 diagonal

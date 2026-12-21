@@ -206,8 +206,8 @@ def d5_offcentre():
     """Pack hard left, the rest of the frame empty colour. Asymmetry as the whole idea."""
     wipe(); shadowfloor(GROUND['pistachio'], TINT['pistachio'], wall_y=1.3)
     rig(280, 50, 52)
-    pack('pistachio', loc=(-1.18, 0, 0), rot_z=13)
-    _cam((0.0, -4.30, 0.66), (0.26, 0.0, 0.50), 80)
+    pack('pistachio', loc=(-0.74, 0, 0), rot_z=13)
+    _cam((0.0, -4.30, 0.66), (0.34, 0.0, 0.48), 58)
     return _shot_render('D5-offcentre', P43, 150, EXPO)
 
 
@@ -226,9 +226,9 @@ def d7_stand_and_lie():
     rig(290, 58, 56)
     lie = PACK_W * PACK_D * 0.52
     pack('almond', loc=(-0.34, 0.10, 0), rot_z=14)
-    pack('pecan', loc=(0.62, -0.42, lie * 0.5), center=True,
+    pack('pecan', loc=(0.66, -0.26, lie * 0.5), center=True,
          rot=(math.radians(-90), 0, math.radians(-24)), scale=(1.0, 0.52, 1.0))
-    _cam((0.10, -3.65, 0.80), (0.0, -0.08, 0.44), 86)
+    _cam((0.10, -3.55, 0.90), (0.04, -0.10, 0.40), 66)
     return _shot_render('D7-stand-and-lie', P43, 150, EXPO)
 
 
