@@ -70,6 +70,9 @@ def tinted_logo(hexcol, h=120):
 FACE = f"@font-face{{font-family:LF;src:url(data:font/ttf;base64,{b64(FONT)}) format('truetype');font-weight:100 900}}"
 
 
+DESC = '<em>%s</em>'   # every descriptor, the leading one included, carries the deeper tint
+
+
 def mix(fg, bg, t):
     """Blend two hex colours; t is how far toward bg."""
     a = [int(fg[i:i + 2], 16) for i in (1, 3, 5)]
@@ -85,13 +88,19 @@ def wall_stream(name, desc, n=150, seed=7):
     rnd = random.Random(seed)
     # the approved pack opens on the descriptor, so the first thing read under the wordmark
     # is what the nut is, not its name again
-    toks, since = [desc], 0
+    toks, since = [DESC % desc], 0
     for _ in range(n - 1):
         if since >= 5 and rnd.random() < 0.34:
-            toks.append('<em>' + desc + '</em>'); since = 0
+            toks.append(DESC % desc); since = 0
         else:
             toks.append(name.upper()); since += 1
-    return ' '.join(toks)
+    out = ' '.join(toks)
+    # Guard: every descriptor in the wall must carry the deeper tint. One slipped through
+    # once because the leading token was appended before the wrapper existed.
+    bare = out.replace(DESC % desc, '')
+    assert desc not in bare, f'{name}: a descriptor is not wrapped in the deeper tint'
+    assert bare.count('<em>') == 0 and bare.count('</em>') == 0
+    return out
 
 
 def front_html(nut, over_only=False):
