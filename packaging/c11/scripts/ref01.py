@@ -26,9 +26,39 @@ def tip(nut, x, y, deg=45):
     return ob
 
 
+def render_on_flat(name, res, samples, exposure, ground):
+    """Render with nothing behind the packs, then lay the flat ground colour in underneath."""
+    from PIL import Image
+    configure()
+    sc = bpy.context.scene
+    if PREVIEW:
+        res = (res[0] // 2, res[1] // 2)
+        samples = max(40, samples // 3)
+    sc.render.resolution_x, sc.render.resolution_y = res
+    sc.cycles.samples = samples
+    sc.view_settings.exposure = exposure
+    sc.render.film_transparent = True
+    sc.render.image_settings.color_mode = 'RGBA'
+    path = os.path.join(OUT, name + ('_preview.png' if PREVIEW else '.png'))
+    sc.render.filepath = path
+    print('>>> rendering', path, res, samples, 'samples', flush=True)
+    bpy.ops.render.render(write_still=True)
+    fg = Image.open(path).convert('RGBA')
+    bg = Image.new('RGBA', fg.size, tuple(int(ground[i:i + 2], 16) for i in (1, 3, 5)) + (255,))
+    Image.alpha_composite(bg, fg).convert('RGB').save(path)
+    print('>>> DONE', path, flush=True)
+    return path
+
+
 def shot():
     wipe()
-    seamless(OLURA_PINK, wall_y=3.0, high=11.0)
+    # The reference ground is ONE flat pink from top to bottom. Lit geometry can never be
+    # that, so the floor is a shadow catcher on a transparent film and the pink is laid in
+    # underneath afterwards: the ground comes out exactly #EAB9E0 everywhere and the only
+    # thing on it is the packs' real shadow.
+    fl = plane('fl', [(-16, -20, 0), (16, -20, 0), (16, 4.0, 0), (-16, 4.0, 0)],
+               mat('fl', OLURA_PINK))
+    fl.is_shadow_catcher = True
 
     # one standing, one tipped onto its corner and leaning against it, the two almost on
     # the same line so the leaning pack reads as resting on the other, not sitting in front
@@ -41,12 +71,11 @@ def shot():
                (11.0, 11.0), 1400)
     area_light('fill', (4.0, -6.0, 2.4), (math.radians(-6), 0, math.radians(26)),
                (9.0, 9.0), 700)
-    area_light('wash', (0.0, -2.0, 6.0), (0, 0, 0), (14.0, 14.0), 500)
     sun(0.9, (66, 0, -24), angle=1.1)
     _world((0.92, 0.72, 0.88), 0.30)
 
     _cam((-0.08, -7.75, 1.45), (-0.13, 0.0, 0.75), 95)
-    return _shot_render('REF01-olura', P54, 150, EXPO)
+    return render_on_flat('REF01-olura', P54, 150, EXPO, OLURA_PINK)
 
 
 shot()
