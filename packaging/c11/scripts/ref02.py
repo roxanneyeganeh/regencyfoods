@@ -3,8 +3,8 @@
 Copied: three packs standing shoulder to shoulder, slightly overlapping and each turned a
 degree or two off square, raised on a printed kraft plinth that runs out of frame both
 sides, against a warm plaster wall that falls off to the right because the light comes in
-from the left. Short depth of field, focus on the middle pack. The plinth carries the
-reference's black marker pattern, drawn in pack/kraft.py.
+from the left. Short depth of field, focus on the middle pack. The plinth carries our own
+textwall on kraft rather than the reference's doodle, drawn in pack/kraft.py.
 """
 import os, sys, math
 
@@ -15,11 +15,12 @@ exec(compile(_a6, os.path.join(HERE, 'art6.py'), 'exec'), globals())
 
 PREVIEW = not globals().get('FINAL', False)
 
-PLASTER = '#F1E7E1'       # wall, sampled off the reference
+PLASTER = '#DCCDC3'       # the reference wall is warm off-white, not paper white;
+                          # set below where it should read so the light can lift it
 KRAFT_TEX = os.path.join(HERE, 'tex', 'kraft-plinth.png')
 
 
-def printed_mat(name, img_path, scale=0.42, rough=0.86):
+def printed_mat(name, img_path, scale=0.62, rough=0.86):
     """Matte printed board. Box projection so the one drawing wraps the plinth's top and
     front without stretching on either."""
     m = bpy.data.materials.new(name)
@@ -78,11 +79,11 @@ def shot():
     # Window light from the left, aimed rather than steered by hand eulers: a light in
     # front of the subject needs to face back into the scene, and guessing the angles is
     # what left the last version in the dark.
-    aimed('win', (-4.4, -3.2, 3.6), (-0.2, 0.3, 1.6), (4.2, 5.4), 1150, (1.0, 0.95, 0.89))
-    aimed('bounce', (3.8, -3.4, 1.5), (0.3, 0.3, 1.5), (3.6, 3.6), 210, (1.0, 0.93, 0.86))
-    _world((0.82, 0.78, 0.75), 0.09)
+    aimed('win', (-4.4, -3.2, 3.6), (-0.2, 0.3, 1.6), (4.2, 5.4), 620, (1.0, 0.95, 0.89))
+    aimed('bounce', (3.8, -3.4, 1.5), (0.3, 0.3, 1.5), (3.6, 3.6), 120, (1.0, 0.93, 0.86))
+    _world((0.82, 0.78, 0.75), 0.06)
 
-    _cam((0.0, -6.90, 1.84), (0.0, 0.22, 1.74), 85, fstop=4.0)
+    _cam((0.0, -6.90, 1.96), (0.0, 0.22, 1.88), 85, fstop=4.0)
     return _shot_render('REF02-retro-apartment', PSQ, 160, EXPO)
 
 

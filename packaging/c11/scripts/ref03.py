@@ -52,14 +52,14 @@ def shot():
     for nut, x in (('pistachio', -GAP), ('almond', 0.0), ('pecan', GAP)):
         P(nut, loc=(x, 0.0, 0.0), rot=(0, 0, 0))
 
-    # nearly frontal, high and a touch to the right: even faces, and the shadow runs back
-    # and to the left the way it does in the reference
-    key = area_light('key', (-3.0, -5.6, 4.2), (0, 0, 0), (7.0, 7.0), 900)
-    _aim(key, (0.0, 0.1, 0.55))
-    fill = area_light('fill', (4.2, -5.0, 2.0), (0, 0, 0), (7.0, 7.0), 340)
-    _aim(fill, (0.0, 0.1, 0.50))
-    sun(0.5, (58, 0, -26), angle=1.0)
-    _world((0.90, 0.74, 0.82), 0.13)
+    # The window is glossy, so anything sitting in front of the packs reflects straight back
+    # down the lens. Both sources are high and well out to the sides, outside the pane's
+    # mirror angle, and the front is carried by ambient instead of a softbox.
+    key = area_light('key', (-4.6, -2.6, 5.4), (0, 0, 0), (9.0, 9.0), 1500)
+    _aim(key, (-0.2, 0.1, 0.55))
+    fill = area_light('fill', (5.0, -2.2, 3.6), (0, 0, 0), (8.0, 8.0), 620)
+    _aim(fill, (0.2, 0.1, 0.50))
+    _world((0.92, 0.80, 0.86), 0.42)
 
     _cam((0.0, -7.30, 0.60), (0.0, 0.0, 0.52), 100)
     return render_on_flat('REF03-goshen', PSQ, 160, EXPO, GOSHEN_PINK)

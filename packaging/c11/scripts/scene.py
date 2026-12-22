@@ -245,14 +245,17 @@ def window_material(name, nut):
         nt.links.new(inp, r.inputs['Value'])
         return r
     # printed film is matte; the window pane is glossy and strongly coated
-    nt.links.new(ramp(mask.outputs['Color'], 0.30, 0.055).outputs['Result'], bsdf.inputs['Roughness'])
+    # 0.055 made the pane a mirror: a softbox in front of it came back as a hard milky
+    # streak that the bag's own undulation smeared into bands. Real window film on a
+    # food pouch is glossy, not polished.
+    nt.links.new(ramp(mask.outputs['Color'], 0.30, 0.105).outputs['Result'], bsdf.inputs['Roughness'])
     for k in ('Coat Weight', 'Clearcoat'):
         if k in bsdf.inputs:
-            nt.links.new(ramp(mask.outputs['Color'], 0.05, 0.85).outputs['Result'], bsdf.inputs[k])
+            nt.links.new(ramp(mask.outputs['Color'], 0.05, 0.62).outputs['Result'], bsdf.inputs[k])
             break
     for k in ('Coat Roughness', 'Clearcoat Roughness'):
         if k in bsdf.inputs:
-            bsdf.inputs[k].default_value = 0.035
+            bsdf.inputs[k].default_value = 0.110
             break
     if 'Specular IOR Level' in bsdf.inputs:
         nt.links.new(ramp(mask.outputs['Color'], 0.24, 0.62).outputs['Result'],

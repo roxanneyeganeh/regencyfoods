@@ -1,63 +1,64 @@
-"""The printed kraft plinth from the Retro Apartment reference.
+"""The printed plinth the packs stand on, in our own language rather than a generic doodle.
 
-The reference's box is corrugated kraft with a black hand-drawn pattern across it:
-concentric arcs, loose rings and a few straight rules, the sort a screen-printer lays down
-in one colour. This draws that at 2048 square, antialiased, so it can be mapped onto the
-plinth in the scene. It is a surface the packs stand on, not decoration floating in the air.
+The reference's box is kraft board with a one-colour print on it. What goes on ours is the
+pack's own device: a wall of repeated type, the three nut names with their descriptors
+woven through in a lighter tint, set in the pack's typeface at the pack's tight leading.
+It reads as the same brand carried onto the shipper.
+
+The wordmark is never typed, here or anywhere: the plinth carries product words only.
 """
-import math, random
-import cairocffi as cairo
+import random
+from PIL import Image, ImageDraw, ImageFont
 
 W = 2048
-KRAFT = (217 / 255, 160 / 255, 105 / 255)     # sampled off the reference
-INK = (0.09, 0.08, 0.07)
+FONT = '/home/claude/fonts/LibreFranklin.ttf'
+
+KRAFT = (214, 163, 112)          # the board, sampled off the reference
+INK = (58, 33, 18)               # almond brown, the darkest ground in the range
+TINT = (150, 104, 66)            # the descriptors, the way they sit back on the pack
+
+NAMES = ['ALMOND', 'PECAN', 'PISTACHIO']
+DESCS = ['100% RAW ORGANIC', 'MILDLY ROASTED', 'ROASTED IN THE SHELL']
+
+SIZE = 104
+LEADING = 1.08
+SPACE = 0.34                      # word spacing, as a fraction of the size
 
 
-def draw(path='/home/claude/blend/tex/kraft-plinth.png', seed=5):
+def _font(weight=800):
+    f = ImageFont.truetype(FONT, SIZE)
+    f.set_variation_by_axes([weight])
+    return f
+
+
+def draw(path='/home/claude/blend/tex/kraft-plinth.png', seed=11):
     rnd = random.Random(seed)
-    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, W)
-    c = cairo.Context(s)
-    c.set_source_rgb(*KRAFT)
-    c.paint()
+    im = Image.new('RGB', (W, W), KRAFT)
+    d = ImageDraw.Draw(im)
 
-    # the faint corrugation of the board, running one way only
-    c.set_line_width(2.0)
-    c.set_source_rgba(0, 0, 0, 0.045)
-    for x in range(0, W, 13):
-        c.move_to(x, 0); c.line_to(x, W); c.stroke()
+    # the board's flutes, barely there
+    for x in range(0, W, 14):
+        d.line([(x, 0), (x, W)], fill=(205, 155, 106), width=2)
 
-    c.set_source_rgb(*INK)
-    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    f = _font()
+    gap = int(SIZE * SPACE)
+    step = int(SIZE * LEADING * 1.34)
+    since = 9
+    y = -int(step * 0.4)
+    while y < W:
+        x = -rnd.randint(0, int(SIZE * 5))
+        while x < W:
+            if since >= 4 and rnd.random() < 0.26:
+                word, colour = DESCS[rnd.randrange(3)], TINT
+                since = 0
+            else:
+                word, colour = NAMES[rnd.randrange(3)], INK
+                since += 1
+            d.text((x, y), word, font=f, fill=colour)
+            x += int(d.textlength(word, font=f)) + gap
+        y += step
 
-    # fans of concentric arcs, the dominant mark in the reference
-    for _ in range(7):
-        cx, cy = rnd.uniform(0, W), rnd.uniform(0, W)
-        a0 = rnd.uniform(0, math.tau)
-        span = rnd.uniform(0.8, 1.9)
-        for i in range(rnd.randint(3, 6)):
-            r = 90 + i * rnd.uniform(70, 105)
-            c.set_line_width(rnd.uniform(13, 22))
-            c.arc(cx, cy, r, a0, a0 + span)
-            c.stroke()
-
-    # whole rings
-    for _ in range(5):
-        cx, cy = rnd.uniform(0, W), rnd.uniform(0, W)
-        c.set_line_width(rnd.uniform(14, 21))
-        c.arc(cx, cy, rnd.uniform(70, 150), 0, math.tau)
-        c.stroke()
-
-    # a few long rules
-    for _ in range(6):
-        x0, y0 = rnd.uniform(0, W), rnd.uniform(0, W)
-        a = rnd.choice([0, math.pi / 2]) + rnd.uniform(-0.12, 0.12)
-        L = rnd.uniform(320, 820)
-        c.set_line_width(rnd.uniform(12, 20))
-        c.move_to(x0, y0)
-        c.line_to(x0 + L * math.cos(a), y0 + L * math.sin(a))
-        c.stroke()
-
-    s.write_to_png(path)
+    im.save(path)
     return path
 
 
