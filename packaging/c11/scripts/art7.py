@@ -81,7 +81,7 @@ def h2_pastel_stack():
     ob.location = (0.06, 0.04, lie * 1.55)
     ob.rotation_euler = (math.radians(-90), 0, math.radians(16))
     ob.scale = (1.0, SQUASH, 1.0)
-    _cam((0.9, -2.9, 1.55), (0.0, 0.0, 0.34), 80)
+    _cam((0.92, -2.55, 2.10), (0.0, 0.0, 0.26), 70)
     return _shot_render('H02-pastel-stack', P54, 140, EXPO)
 
 
@@ -176,7 +176,7 @@ def h9_stack_pink():
         ob.location = (0.055 * (1 if i % 2 else -1), 0.0, lie * 0.5 + i * lie * 1.04)
         ob.rotation_euler = (math.radians(-90), 0, math.radians(-14 + i * 9))
         ob.scale = (1.0, SQUASH, 1.0)
-    _cam((1.20, -3.30, 2.40), (0.0, 0.0, 0.80), 70)
+    _cam((1.15, -2.95, 3.10), (0.0, 0.0, 0.62), 64)
     return _shot_render('H09-stack-pink', P54, 140, EXPO)
 
 
@@ -194,7 +194,7 @@ def h10_stack_butter():
         ob.location = (0.04 * (1 if i % 2 else -1), 0.0, lie * 0.5 + i * lie * 1.04)
         ob.rotation_euler = (math.radians(-90), 0, math.radians(-10 + i * 7))
         ob.scale = (1.0, SQUASH, 1.0)
-    _cam((1.05, -3.20, 1.95), (0.0, 0.0, 0.66), 72)
+    _cam((1.00, -2.85, 2.70), (0.0, 0.0, 0.52), 66)
     return _shot_render('H10-stack-butter', P54, 140, EXPO)
 
 
@@ -213,7 +213,7 @@ def h11_two_stacks():
             ob.location = (x + 0.03 * (1 if i % 2 else -1), 0.0, lie * 0.5 + i * lie * 1.04)
             ob.rotation_euler = (math.radians(-90), 0, math.radians(-6 + i * 5 + col * 8))
             ob.scale = (1.0, SQUASH, 1.0)
-    _cam((0.9, -3.40, 2.00), (0.0, 0.0, 0.70), 70)
+    _cam((0.88, -3.05, 2.85), (0.0, 0.0, 0.56), 64)
     return _shot_render('H11-two-stacks', P43, 140, EXPO)
 
 
@@ -233,7 +233,7 @@ def h12_mass_stack():
                            lie * 0.5 + i * lie * 1.04)
             ob.rotation_euler = (math.radians(-90), 0, math.radians(-8 + i * 4 + col * 6))
             ob.scale = (1.0, SQUASH, 1.0)
-    _cam((0.0, -3.40, 1.60), (0.0, 0.0, 1.10), 62)
+    _cam((0.0, -3.15, 2.55), (0.0, 0.0, 0.84), 58)
     return _shot_render('H12-mass-stack', P43, 140, EXPO)
 
 
@@ -327,7 +327,7 @@ def h18_hverdag():
     lay('pecan', -0.26, 0.10, 24, made)
     lay('almond', 0.40, -0.28, -16, made, lift=1)
     P('pistachio', loc=(1.00, 0.72, 0.0), rot=(0, 0, -13))
-    _cam((0.55, -3.30, 1.70), (0.0, -0.05, 0.10), 58)
+    _cam((0.50, -2.80, 2.55), (0.0, -0.05, 0.06), 52)
     return _shot_render('H18-hverdag', P54, 150, EXPO)
 
 
@@ -341,7 +341,7 @@ def h19_paper_pair():
     made = {}
     lay('pistachio', -0.22, 0.12, 18, made)
     lay('pecan', 0.34, -0.16, -24, made, lift=1)
-    _cam((0.45, -3.05, 1.40), (0.0, -0.05, 0.12), 62)
+    _cam((0.42, -2.60, 2.25), (0.0, -0.05, 0.08), 56)
     return _shot_render('H19-paper-pair', P43, 150, EXPO)
 
 
