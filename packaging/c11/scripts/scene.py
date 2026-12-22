@@ -85,14 +85,45 @@ W_PROF = _smooth_table(W_PROF)
 D_PROF = _smooth_table(D_PROF)
 
 
+_SPLINE = {}
+
+
+def _second_derivs(tbl):
+    """Natural cubic spline second derivatives for a table on a unit grid."""
+    n = len(tbl)
+    u = [0.0] * n
+    y2 = [0.0] * n
+    for i in range(1, n - 1):
+        sig = 0.5
+        pp = sig * y2[i - 1] + 2.0
+        y2[i] = (sig - 1.0) / pp
+        u[i] = (tbl[i + 1] - 2.0 * tbl[i] + tbl[i - 1]) * 6.0 / 2.0
+        u[i] = (u[i] - sig * u[i - 1]) / pp
+    for i in range(n - 2, -1, -1):
+        y2[i] = y2[i] * y2[i + 1] + u[i]
+    return y2
+
+
 def _sample(tbl, v):
+    """Cubic spline through the measured knots.
+
+    Smoothstep between knots is only C1: the value and the slope match at every knot but
+    the CURVATURE jumps, and under the window's gloss those jumps showed up as a ladder of
+    pale horizontal streaks across the nuts. A natural cubic spline passes through exactly
+    the same measured points - the silhouette does not move - but its curvature is
+    continuous, so the highlight runs clean."""
+    key = id(tbl)
+    y2 = _SPLINE.get(key)
+    if y2 is None:
+        y2 = _SPLINE[key] = _second_derivs(tbl)
     x = max(0.0, min(1.0, v)) * (len(tbl) - 1)
     i = int(x)
     if i >= len(tbl) - 1:
         return tbl[-1]
     f = x - i
-    f = f * f * (3 - 2 * f)                      # smoothstep: zero derivative at each knot
-    return tbl[i] + (tbl[i + 1] - tbl[i]) * f
+    g = 1.0 - f
+    return (g * tbl[i] + f * tbl[i + 1]
+            + ((g ** 3 - g) * y2[i] + (f ** 3 - f) * y2[i + 1]) / 6.0)
 
 
 def width_profile(v):

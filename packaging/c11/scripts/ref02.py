@@ -70,8 +70,9 @@ def shot():
     box('plinth', (5.0, 1.45, TOP), (0.0, 0.52, TOP / 2.0),
         printed_mat('kraftm', KRAFT_TEX))
 
-    # three across, shoulder to shoulder and each a degree or two off square
-    for nut, x, rz in (('almond', -0.60, 4), ('pecan', 0.0, -2), ('pistachio', 0.60, -5)):
+    # Three across with air between them. Flush together they read as one printed slab
+    # rather than three packs, because these faces are square to the camera.
+    for nut, x, rz in (('almond', -0.86, 4), ('pecan', 0.0, -2), ('pistachio', 0.86, -5)):
         P(nut, loc=(x, 0.22, TOP), rot=(0, 0, rz))
 
     # Window light from the left, aimed rather than steered by hand eulers: a light in
@@ -81,7 +82,7 @@ def shot():
     aimed('bounce', (3.8, -3.4, 1.5), (0.3, 0.3, 1.5), (3.6, 3.6), 210, (1.0, 0.93, 0.86))
     _world((0.82, 0.78, 0.75), 0.09)
 
-    _cam((0.0, -5.95, 1.82), (0.0, 0.22, 1.74), 85, fstop=4.0)
+    _cam((0.0, -6.90, 1.84), (0.0, 0.22, 1.74), 85, fstop=4.0)
     return _shot_render('REF02-retro-apartment', PSQ, 160, EXPO)
 
 

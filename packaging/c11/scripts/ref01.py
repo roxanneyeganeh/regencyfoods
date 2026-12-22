@@ -50,15 +50,37 @@ def render_on_flat(name, res, samples, exposure, ground):
     return path
 
 
-def lean_x(stand_x, deg):
-    """Where the tipped pack has to stand for its top corner to touch the standing pack's
-    near side. Its reach is the top outer corner swung round by the tip angle."""
-    a = math.radians(deg)
-    half = PACK_W / 2.0
-    reach = half * math.cos(a) + 1.0 * math.sin(a)
-    # the pouch tapers toward its top seal, so its real corner sits a little inside the
-    # flat width; close that gap or the two look near each other rather than touching
-    return (stand_x - half) - reach + 0.25
+def world_verts(ob):
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = ob.evaluated_get(dg)
+    me = ev.to_mesh()
+    M = ev.matrix_world
+    pts = [tuple(M @ v.co) for v in me.vertices]
+    ev.to_mesh_clear()
+    return pts
+
+
+def butt_up(mover, fixed, bin_h=0.035):
+    """Slide `mover` along +X until its surface just meets `fixed`, using the real meshes.
+
+    Guessing an offset put the two either a hair apart or inside one another. This measures
+    it: both packs are binned by height and depth, and the shift is whatever the tightest
+    bin allows, so they touch at their closest point and nowhere overlap."""
+    A, B = world_verts(mover), world_verts(fixed)
+    def binned(pts, pick):
+        d = {}
+        for x, y, z in pts:
+            k = (round(y / bin_h), round(z / bin_h))
+            d[k] = pick(d[k], x) if k in d else x
+        return d
+    am, bm = binned(A, max), binned(B, min)
+    shared = set(am) & set(bm)
+    if not shared:
+        return 0.0
+    shift = min(bm[k] - am[k] for k in shared)
+    mover.location.x += shift
+    bpy.context.view_layer.update()
+    return shift
 
 
 def shot():
@@ -75,8 +97,9 @@ def shot():
     # the same line so the leaning pack reads as resting on the other, not sitting in front
     # Both on the SAME depth line. The tipped pack's top corner is placed so it lands on
     # the standing pack's left face: leaning on it, not standing in front of it.
-    P('pecan', loc=(0.44, 0.08, 0.0), rot=(0, 0, 0))
-    tip('pistachio', lean_x(0.44, 45), 0.08, 45)
+    stand = P('pecan', loc=(0.44, 0.08, 0.0), rot=(0, 0, 0))
+    lean = tip('pistachio', -1.30, 0.08, 45)
+    print('>>> closed the gap by', round(butt_up(lean, stand), 4), flush=True)
 
     # The reference ground is one flat pink with no falloff, so the light has to be large,
     # far back and nearly frontal; a weak wide sun supplies the one soft contact shadow.
@@ -87,7 +110,7 @@ def shot():
     sun(0.9, (66, 0, -24), angle=1.1)
     _world((0.92, 0.72, 0.88), 0.30)
 
-    _cam((-0.15, -8.08, 1.55), (-0.15, 0.0, 0.78), 95)
+    _cam((-0.14, -7.40, 1.48), (-0.14, 0.0, 0.72), 95)
     return render_on_flat('REF01-olura', P54, 150, EXPO, OLURA_PINK)
 
 
