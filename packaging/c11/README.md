@@ -144,3 +144,25 @@ Staging kit in `art5.py`, reusable: `box`, `cylinder`, `sphere`, `torus`, `glass
 
 An arch built from box segments stair-steps at any segment count; it was dropped for the
 steel disc rather than patched further.
+
+## Art direction, fifth pass — from reference
+
+`scripts/art6.py`. Built after the user supplied reference (tolp, GUT, SNACK/BANANA by Con
+Papers, SNUG, CURAME, HVERDAG, residue). What those all share, and what the first forty
+renders did not:
+
+- Saturated colour, two or three in one frame, meeting at hard corners — not one tasteful
+  ground. `corner()` builds the two-wall-plus-floor set that does this.
+- Packs tilted, leaning, stacked off-axis, tumbling. Rarely standing straight.
+- Props: paper ovals (the logo's shape), scalloped die-cut discs, wavy ceramic blobs, in
+  accent colours. `pill()`, `scallop()`, `blob()`.
+- Overlapping sheets of coloured paper as the ground rather than a seamless. `paper_sheets()`.
+- Repetition to the frame edge so the pack becomes a pattern.
+
+Accent grounds, chosen to be nothing like the pack colours, and no green anywhere:
+pink `#FF4D8D`, coral `#FF7A66`, tangerine `#FF6B2C`, lilac `#B79BE8`, blue `#2B4DE8`,
+butter `#FFD24A`, cream `#F6EFE2`, sky `#9FC6F0`, plum `#6B2B5A`.
+
+G1 corner tumble · G2 stack tower · G3 flat lay with props · G4 wall of packs ·
+G5 scallop plinth · G6 falling · G7 pile crop · G8 pill forest · G9 diagonal grid ·
+G10 lean pair
