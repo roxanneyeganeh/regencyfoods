@@ -50,6 +50,17 @@ def render_on_flat(name, res, samples, exposure, ground):
     return path
 
 
+def lean_x(stand_x, deg):
+    """Where the tipped pack has to stand for its top corner to touch the standing pack's
+    near side. Its reach is the top outer corner swung round by the tip angle."""
+    a = math.radians(deg)
+    half = PACK_W / 2.0
+    reach = half * math.cos(a) + 1.0 * math.sin(a)
+    # the pouch tapers toward its top seal, so its real corner sits a little inside the
+    # flat width; close that gap or the two look near each other rather than touching
+    return (stand_x - half) - reach + 0.25
+
+
 def shot():
     wipe()
     # The reference ground is ONE flat pink from top to bottom. Lit geometry can never be
@@ -62,8 +73,10 @@ def shot():
 
     # one standing, one tipped onto its corner and leaning against it, the two almost on
     # the same line so the leaning pack reads as resting on the other, not sitting in front
+    # Both on the SAME depth line. The tipped pack's top corner is placed so it lands on
+    # the standing pack's left face: leaning on it, not standing in front of it.
     P('pecan', loc=(0.44, 0.08, 0.0), rot=(0, 0, 0))
-    tip('pistachio', -0.80, -0.20, 45)
+    tip('pistachio', lean_x(0.44, 45), 0.08, 45)
 
     # The reference ground is one flat pink with no falloff, so the light has to be large,
     # far back and nearly frontal; a weak wide sun supplies the one soft contact shadow.
@@ -74,7 +87,7 @@ def shot():
     sun(0.9, (66, 0, -24), angle=1.1)
     _world((0.92, 0.72, 0.88), 0.30)
 
-    _cam((-0.08, -7.75, 1.45), (-0.13, 0.0, 0.75), 95)
+    _cam((-0.15, -8.08, 1.55), (-0.15, 0.0, 0.78), 95)
     return render_on_flat('REF01-olura', P54, 150, EXPO, OLURA_PINK)
 
 
