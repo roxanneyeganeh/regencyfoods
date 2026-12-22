@@ -1,9 +1,10 @@
 """Thirty, each mapped to one of the supplied references.
 
-The helper kit comes from art6.py (corner sets, paper sheets, pills, scallops, blobs) so
-there is one definition of each. What is new here is quantity and fidelity: every shot below
-names the reference it is copying and takes its ground colours, its camera height, its angle
-of pack and its props from that picture rather than from taste.
+Nothing in these shots is ornament. What is in frame is the pack, the ground it sits on,
+a plinth or riser where one is needed to hold a pack up, and light. No loose shapes,
+confetti, die-cuts, candles, glasses or dishes: if an element is not the product, the
+surface or the light, it is not in the shot. Every shot names the reference it copies and
+takes its ground colours, camera height and angle of pack from that picture.
 """
 import os, sys, math, random
 
@@ -19,13 +20,8 @@ RED, BRICK, DUSK = '#D8322C', '#C0452F', '#3E4E8C'
 MINT, PEACH, BONE2 = '#BFE3DC', '#F6C4A8', '#EDE6D8'
 
 
-def glass_or(m):
-    """Placeholder so the tumbler reads as a solid prop; real glass is slow to converge
-    at preview sample counts and muddies the shot."""
-    return m
-
-
 def slab(name, size, loc, material, rot=(0, 0, 0)):
+    """A plinth or riser: the only prop here that does a job, which is to hold a pack up."""
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
     bmesh.ops.scale(bm, vec=size, verts=bm.verts)
@@ -33,35 +29,6 @@ def slab(name, size, loc, material, rot=(0, 0, 0)):
     ob.location = loc
     ob.rotation_euler = tuple(math.radians(a) for a in rot)
     return ob
-
-
-def tumbler(name, r, h, loc, material, seg=48):
-    bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=seg,
-                          radius1=r * 0.88, radius2=r, depth=h)
-    ob = _obj(name, bm, material)
-    ob.location = loc
-    for p in ob.data.polygons:
-        p.use_smooth = True
-    return ob
-
-
-def candle(name, loc, material, stickmat):
-    disc(f'{name}_base', 0.17, (loc[0], loc[1], 0.045), material, thick=0.09, seg=48)
-    tumbler(f'{name}_stick', 0.022, 0.62, (loc[0], loc[1], 0.40), stickmat)
-
-
-def confetti(n, colours, span, seed=1, z=0.006):
-    rnd = random.Random(seed)
-    for i in range(n):
-        c = colours[i % len(colours)]
-        x, y = rnd.uniform(-span[0], span[0]), rnd.uniform(-span[1], span[1])
-        if rnd.random() < 0.5:
-            pill(f'cf{i}', rnd.uniform(0.05, 0.11), rnd.uniform(0.03, 0.07), (x, y, z),
-                 mat(f'cfm{i}', c), rot=(0, 0, rnd.uniform(0, 360)))
-        else:
-            scallop(f'cs{i}', rnd.uniform(0.05, 0.10), 7, (x, y, z + 0.01),
-                    mat(f'csm{i}', c), thick=0.02, rot=(0, 0, rnd.uniform(0, 360)))
 
 
 def ortho(scale, z=7.0):
@@ -97,7 +64,6 @@ def h1_pastel_pair():
     soft(150, 70, 56); _world((0.8, 0.8, 0.78), 0.08)
     P('almond', loc=(-0.42, 0.0, 0.0), rot=(0, 0, 7))
     P('pistachio', loc=(0.44, 0.0, 0.0), rot=(0, 0, -6))
-    scallop('s', 0.20, 8, (0.0, -0.80, 0.02), mat('sm', LILAC), thick=0.035)
     _cam((0.0, -4.20, 0.72), (0.0, 0.0, 0.50), 74)
     return _shot_render('H01-pastel-pair', P43, 140, EXPO)
 
@@ -126,22 +92,19 @@ def h3_pastel_row():
     soft(190, 90, 70); _world((0.7, 0.8, 0.9), 0.1)
     for n, x in (('almond', -0.80), ('pecan', 0.0), ('pistachio', 0.80)):
         P(n, loc=(x, 0, 0), rot=(0, 0, 0))
-    pill('p1', 0.26, 0.16, (-1.25, -0.62, 0.007), mat('p1m', LILAC), rot=(0, 0, 14))
-    pill('p2', 0.20, 0.13, (1.28, -0.70, 0.007), mat('p2m', PEACH), rot=(0, 0, -26))
     _cam((0.0, -5.00, 0.78), (0.0, 0.0, 0.50), 70)
     return _shot_render('H03-pastel-row', P43, 140, EXPO)
 
 
 @shot
-def h4_giant_scallop():
-    """tolp die-cut: an oversized scalloped disc standing behind a single pack."""
+def h4_plinth():
+    """tolp: one pack raised on a colour-blocked plinth, soft shadow, pale ground."""
     wipe(); seamless(BONE2, wall_y=2.4)
-    scallop('big', 1.05, 9, (0.0, 1.5, 1.05), mat('bm', PINK), thick=0.06, depth=0.15,
-            rot=(90, 0, 0))
-    P('pecan', loc=(0.0, 0.0, 0.0), rot=(0, 0, 8))
+    slab('plinth', (1.30, 0.80, 0.30), (0.0, 0.10, 0.15), mat('bm', PINK))
+    P('pecan', loc=(0.0, 0.10, 0.30), rot=(0, 0, 8))
     soft(170, 76, 62); _world((0.84, 0.8, 0.76), 0.08)
     _cam((0.16, -3.80, 0.86), (0.0, 0.1, 0.62), 78)
-    return _shot_render('H04-giant-scallop', P54, 140, EXPO)
+    return _shot_render('H04-plinth', P54, 140, EXPO)
 
 
 # ============================================================ bold corner / GUT (5-8)
@@ -231,7 +194,6 @@ def h10_stack_butter():
         ob.location = (0.04 * (1 if i % 2 else -1), 0.0, lie * 0.5 + i * lie * 1.04)
         ob.rotation_euler = (math.radians(-90), 0, math.radians(-10 + i * 7))
         ob.scale = (1.0, SQUASH, 1.0)
-    confetti(9, [TINT['pecan'], TANG, CORAL], (1.3, 0.6), seed=4)
     _cam((1.05, -3.20, 1.95), (0.0, 0.0, 0.66), 72)
     return _shot_render('H10-stack-butter', P54, 140, EXPO)
 
@@ -279,7 +241,7 @@ def h12_mass_stack():
 
 @shot
 def h13_flatlay_pink():
-    """SNACK box: top down on pink, packs among paper shapes."""
+    """SNACK box: top down on pink, the range laid out with air around it."""
     wipe(); flatfloor(PINK)
     sun(5.0, (44, 0, -52), angle=0.6)
     area_light('fill', (2.4, 2.0, 4.4), (math.radians(-26), 0, math.radians(42)), (5, 5), 280)
@@ -288,14 +250,13 @@ def h13_flatlay_pink():
     for nut, x, y, rz in (('almond', -0.70, 0.50, 16), ('pecan', 0.34, 0.66, -30),
                           ('pistachio', 0.76, -0.30, 48), ('pecan', -0.52, -0.66, -6)):
         lay(nut, x, y, rz, made)
-    confetti(16, [BUTTER, TANG, CREAM, LILAC], (1.6, 1.3), seed=6)
     ortho(3.6)
     return _shot_render('H13-flatlay-pink', PSQ, 150, -0.80)
 
 
 @shot
 def h14_flatlay_butter():
-    """COOL HAUS: top down, scalloped discs scattered among the packs."""
+    """COOL HAUS: top down on butter yellow, the three laid out with air around them."""
     wipe(); flatfloor(BUTTER)
     sun(5.0, (46, 0, -50), angle=0.6)
     area_light('fill', (2.2, 1.8, 4.2), (math.radians(-28), 0, math.radians(44)), (5, 5), 260)
@@ -304,12 +265,6 @@ def h14_flatlay_butter():
     for nut, x, y, rz in (('pecan', -0.56, 0.42, 22), ('pistachio', 0.52, 0.40, -18),
                           ('almond', 0.0, -0.56, 6)):
         lay(nut, x, y, rz, made)
-    rnd = random.Random(8)
-    for i in range(10):
-        scallop(f'd{i}', rnd.uniform(0.11, 0.21), 8,
-                (rnd.uniform(-1.5, 1.5), rnd.uniform(-1.3, 1.3), 0.03),
-                mat(f'dm{i}', [PINK, CORAL, LILAC, BLUE][i % 4]), thick=0.03,
-                rot=(0, 0, rnd.uniform(0, 360)))
     ortho(3.6)
     return _shot_render('H14-flatlay-butter', PSQ, 150, -0.80)
 
@@ -332,7 +287,7 @@ def h15_flatlay_paper():
 
 @shot
 def h16_cluster():
-    """Dr.Jart: a tight cluster of the range on a pale ground with confetti."""
+    """Dr.Jart: a tight cluster of the range on a pale ground, nothing else."""
     wipe(); flatfloor(CREAM)
     sun(4.4, (50, 0, -46), angle=0.7)
     area_light('fill', (2.0, 1.8, 4.0), (math.radians(-30), 0, math.radians(46)), (5, 5), 300)
@@ -341,14 +296,13 @@ def h16_cluster():
     for nut, x, y, rz in (('almond', -0.34, 0.22, 10), ('pecan', 0.30, 0.30, -16),
                           ('pistachio', 0.06, -0.38, 34)):
         lay(nut, x, y, rz, made)
-    confetti(20, [PINK, BLUE, BUTTER, CORAL], (1.2, 1.0), seed=13)
     ortho(2.9)
     return _shot_render('H16-cluster', PSQ, 150, -0.80)
 
 
 @shot
-def h17_discs_pair():
-    """COOL HAUS: two packs and a field of flat discs, straight down, coral."""
+def h17_pair_coral():
+    """COOL HAUS: two packs straight down on coral, nothing else in the frame."""
     wipe(); flatfloor(CORAL)
     sun(4.8, (48, 0, -50), angle=0.6)
     area_light('fill', (2.2, 1.8, 4.0), (math.radians(-28), 0, math.radians(44)), (5, 5), 250)
@@ -356,20 +310,15 @@ def h17_discs_pair():
     made = {}
     lay('pecan', -0.42, 0.10, 14, made)
     lay('pistachio', 0.46, -0.16, -22, made)
-    rnd = random.Random(17)
-    for i in range(12):
-        disc(f'c{i}', rnd.uniform(0.09, 0.17),
-             (rnd.uniform(-1.5, 1.5), rnd.uniform(-1.3, 1.3), 0.008),
-             mat(f'cm{i}', [CREAM, BUTTER, PLUM, BLUE][i % 4]))
     ortho(3.5)
-    return _shot_render('H17-discs-pair', PSQ, 150, -0.80)
+    return _shot_render('H17-pair-coral', PSQ, 150, -0.80)
 
 
 # ============================================================ paper layers (18-21)
 
 @shot
 def h18_hverdag():
-    """HVERDAG: layered red/blue/orange paper, ceramic dish, candle, warm raking light."""
+    """HVERDAG: layered red/blue/orange paper, the range, warm raking light."""
     wipe(); seamless(BONE2, wall_y=1.5)
     paper_sheets([RED, BLUE, TANG, BUTTER], seed=3, n=5, span=1.1)
     sun(5.4, (60, 0, -48), angle=0.35); soft(50, 24, 22)
@@ -377,8 +326,7 @@ def h18_hverdag():
     made = {}
     lay('pecan', -0.26, 0.10, 24, made)
     lay('almond', 0.40, -0.28, -16, made, lift=1)
-    blob('dish', 0.30, (1.12, 0.52, 0.05), mat('dm', CREAM, 0.5), lobes=4, depth=0.18)
-    candle('cand', (-1.16, 0.60, 0), mat('cb', BONE2, 0.5), mat('cs', RED, 0.6))
+    P('pistachio', loc=(1.00, 0.72, 0.0), rot=(0, 0, -13))
     _cam((0.55, -3.30, 1.70), (0.0, -0.05, 0.10), 58)
     return _shot_render('H18-hverdag', P54, 150, EXPO)
 
@@ -399,15 +347,14 @@ def h19_paper_pair():
 
 @shot
 def h20_props_table():
-    """HVERDAG: pack with a glass, a book slab and a dish, diagonal composition."""
+    """HVERDAG: one pack up on a riser, one in front of it, diagonal composition."""
     wipe(); seamless(BONE2, wall_y=1.6)
     paper_sheets([TANG, BLUE, RED], seed=23, n=4, span=1.0)
     sun(5.0, (60, 0, -42), angle=0.4); soft(60, 28, 24)
     _world((0.8, 0.76, 0.7), 0.05)
     P('almond', loc=(-0.10, 0.10, 0.0), rot=(0, 0, 16))
-    slab('book', (0.62, 0.44, 0.07), (0.92, 0.34, 0.035), mat('bm2', PLUM), rot=(0, 0, 22))
-    tumbler('glass', 0.11, 0.26, (-0.92, -0.10, 0.13), glass_or(mat('gm', CREAM, 0.25)))
-    blob('dish2', 0.24, (0.62, -0.60, 0.04), mat('dm2', BUTTER, 0.6), lobes=5, depth=0.2)
+    slab('riser', (0.96, 0.70, 0.26), (0.74, 0.46, 0.13), mat('bm2', PLUM), rot=(0, 0, 14))
+    P('pecan', loc=(0.74, 0.46, 0.26), rot=(0, 0, -12))
     _cam((0.52, -3.70, 1.20), (0.0, -0.05, 0.22), 64)
     return _shot_render('H20-props-table', P43, 150, EXPO)
 
