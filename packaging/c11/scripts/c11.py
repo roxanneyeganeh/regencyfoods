@@ -13,6 +13,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC  = '/home/claude/regencyfoods/packaging/blender/scene-assets/tex'   # masks + original sides
 OUT  = '/home/claude/blend/tex'
 FONT = '/home/claude/fonts/LibreFranklin.ttf'
+
+# The wall's height must land on a line boundary. At 172px on 1.08 leading a line is 185.76px,
+# so a height that is not a whole number of lines slices the last row of letters in half and
+# leaves them stranded above the footer rule. 2062 is eleven whole lines plus their descenders.
 LOGO = '/mnt/user-data/outputs/regency-redesign-images/logo-horizontal.png'
 NUTS = {
     'pecan':     '/mnt/user-data/uploads/796467be-u5661419176_wide_overhead_view_of_a_continuous_field_of_pecan_11f62bc1-d280-4d9f-b2dc-3f260b57ced3_0.png',
@@ -130,7 +134,7 @@ def front_html(nut, over_only=False):
     .logo{{position:absolute;top:142px;left:50%;transform:translateX(-50%);width:646px}}
     .est{{position:absolute;top:296px;left:50%;transform:translateX(-50%);
          font-size:34px;font-weight:600;letter-spacing:.34em;color:#FFFFFF;opacity:.92}}
-    .wall{{position:absolute;top:430px;left:-66px;width:5200px;height:2130px;overflow:hidden;
+    .wall{{position:absolute;top:430px;left:-66px;width:5200px;height:2062px;overflow:hidden;
           font-size:172px;line-height:1.08;font-weight:800;letter-spacing:-.022em;
           word-spacing:.11em;text-transform:uppercase}}
     .wall em{{font-style:normal;color:{mix(c['fg'], c['bg'], 0.20)}}}
@@ -288,7 +292,7 @@ def carry_edges(nut, kind, w, h):
 
 async def main():
     async with async_playwright() as p:
-        br = await p.chromium.launch()
+        br = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
         for nut in C11:
             fw, fh = Image.open(f'{SRC}/pouch-{nut}-front.png').size
             bw, bh = Image.open(f'{SRC}/pouch-{nut}-back.png').size
