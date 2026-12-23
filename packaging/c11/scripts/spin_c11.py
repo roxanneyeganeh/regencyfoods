@@ -17,6 +17,12 @@ import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(os.path.join(HERE, 'scene.py')).read()
 _src = _src[:_src.index('SCENES = {')]
+# Surgical hook inside spin(), right after it finishes setting up the render: this is the
+# one point where the backdrop object and the scene settings both exist and nothing later
+# overwrites them.
+_anchor = '    sc.view_settings.exposure = expo\n'
+assert _src.count(_anchor) == 1
+_src = _src.replace(_anchor, _anchor + '    _spin_hook(sc, bd)\n')
 exec(compile(_src, os.path.join(HERE, 'scene.py'), 'exec'), globals())
 
 
@@ -31,6 +37,21 @@ SPIN_BG = {'almond':    _rgb('#1E2F55'),     # pistachio navy
 
 SPIN_RES_OVERRIDE = (1920, 1080)
 SPIN_OUT_OVERRIDE = 'spin-c11'
+
+# The backdrop never lit anything - it was emission visible to camera rays only - so it can
+# be left out of the render entirely and laid in afterwards. One pass of 102 frames then
+# serves any number of colourways, instead of an hour and a half per colour.
+TRANSPARENT = True
+
+
+def _spin_hook(sc, bd):
+    """Hide the backdrop and render RGBA, so the ground can be chosen after the fact."""
+    if not TRANSPARENT:
+        return
+    bd.hide_render = True
+    sc.render.film_transparent = True
+    sc.render.image_settings.color_mode = 'RGBA'
+
 
 if __name__ == '__main__':
     only = [int(a) for a in sys.argv[1:] if a.isdigit()]
