@@ -1,0 +1,163 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-02T18:10:39Z"
+  },
+  "title": "Regency Foods",
+  "namespace": "RegencyFoods",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Logos",
+    "Icons"
+  ],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "regency-wordmark-ink.png",
+        "regency-wordmark-white.png",
+        "regency-stacked-ink.png",
+        "regency-stacked-white.png"
+      ],
+      "files": {
+        "regency-wordmark-ink.png": {
+          "name": "regency-wordmark-ink.png",
+          "blob": "c6ad89829fc013dcdbe8b0bdd8f2e912",
+          "size": 50706,
+          "type": "image/png"
+        },
+        "regency-wordmark-white.png": {
+          "name": "regency-wordmark-white.png",
+          "blob": "23eb9961ee135a2d6840f59d0e108147",
+          "size": 50464,
+          "type": "image/png"
+        },
+        "regency-stacked-ink.png": {
+          "name": "regency-stacked-ink.png",
+          "blob": "7f48058daee0a590dc0635eb59bf028b",
+          "size": 65223,
+          "type": "image/png"
+        },
+        "regency-stacked-white.png": {
+          "name": "regency-stacked-white.png",
+          "blob": "fe37aa6699e7f926e55160c5aa3da163",
+          "size": 64979,
+          "type": "image/png"
+        }
+      }
+    },
+    "Icons": {
+      "name": "Icons",
+      "tile": "xs",
+      "order": [
+        "search.svg",
+        "basket.svg",
+        "account.svg",
+        "phone.svg",
+        "mail.svg",
+        "chevron-down.svg",
+        "chevron-left.svg",
+        "chevron-right.svg",
+        "arrow-right.svg",
+        "minus.svg",
+        "plus.svg",
+        "close.svg",
+        "star.svg"
+      ],
+      "files": {
+        "search.svg": {
+          "name": "search.svg",
+          "blob": "782a86de07ce3e21b4f05c6a5ba55f3e",
+          "size": 252,
+          "type": "image/svg+xml"
+        },
+        "basket.svg": {
+          "name": "basket.svg",
+          "blob": "52a668e1e14fff472933fb4ba68faa7c",
+          "size": 350,
+          "type": "image/svg+xml"
+        },
+        "account.svg": {
+          "name": "account.svg",
+          "blob": "dc9156b9646f29f616b8d01f5b5243b4",
+          "size": 261,
+          "type": "image/svg+xml"
+        },
+        "phone.svg": {
+          "name": "phone.svg",
+          "blob": "5cee77479d45a16c23a40366a6f22531",
+          "size": 321,
+          "type": "image/svg+xml"
+        },
+        "mail.svg": {
+          "name": "mail.svg",
+          "blob": "c48b32412ec1b1b501a93797bd8bf4d2",
+          "size": 280,
+          "type": "image/svg+xml"
+        },
+        "chevron-down.svg": {
+          "name": "chevron-down.svg",
+          "blob": "56ab914e46114f27f019758f70b678b8",
+          "size": 218,
+          "type": "image/svg+xml"
+        },
+        "chevron-left.svg": {
+          "name": "chevron-left.svg",
+          "blob": "e9ccf82477fe1485234edbea75591d67",
+          "size": 221,
+          "type": "image/svg+xml"
+        },
+        "chevron-right.svg": {
+          "name": "chevron-right.svg",
+          "blob": "e04acd98ca5108e8306cae5cab1bc000",
+          "size": 222,
+          "type": "image/svg+xml"
+        },
+        "arrow-right.svg": {
+          "name": "arrow-right.svg",
+          "blob": "c5dabae0fe3c6c15aa3f7f5fc4894b13",
+          "size": 235,
+          "type": "image/svg+xml"
+        },
+        "minus.svg": {
+          "name": "minus.svg",
+          "blob": "32674ff98665c58aa2b35772a9831cef",
+          "size": 209,
+          "type": "image/svg+xml"
+        },
+        "plus.svg": {
+          "name": "plus.svg",
+          "blob": "2093951ba7d6c96ff1b9fcb6ba9249a3",
+          "size": 221,
+          "type": "image/svg+xml"
+        },
+        "close.svg": {
+          "name": "close.svg",
+          "blob": "ba331da207d23bddc06d968c4ca756b0",
+          "size": 233,
+          "type": "image/svg+xml"
+        },
+        "star.svg": {
+          "name": "star.svg",
+          "blob": "377edaccadfa02609e165bf39e6d0c49",
+          "size": 190,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-02T18:10:39Z",
+    "via": "Claude",
+    "note": "Brand guidelines built from the live regencyfoods.com theme and the Regency Foods wordmark."
+  }
+}

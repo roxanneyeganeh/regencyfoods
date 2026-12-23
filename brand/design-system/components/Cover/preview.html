@@ -1,0 +1,27 @@
+<!-- @dsCard height=320 -->
+<style>
+.cv{position:relative;width:960px;height:320px;background:var(--cream);overflow:hidden;font-family:var(--font-sans)}
+.cv svg{position:absolute;left:480px;top:0}
+.cv .ink{fill:var(--ink)}.cv .red{fill:var(--add)}.cv .gold{fill:var(--hi)}.cv .paper{fill:var(--paper)}.cv .cr{fill:var(--cream)}
+.cv .pl{stroke:var(--cream);stroke-width:8;fill:none}
+.cv h1{position:absolute;left:40px;bottom:64px;margin:0;font-size:96px;line-height:.93;font-weight:800;letter-spacing:-.035em;color:var(--ink);max-width:440px}
+.cv p{position:absolute;left:40px;bottom:36px;margin:0;font-size:14px;color:var(--ink-3);max-width:440px}
+</style>
+<div class="cv">
+<svg width="480" height="320" viewBox="0 0 480 320" aria-hidden="true">
+<!-- blocks: ink 240x320 slab (band), red 192x168 (add), gold 144x104 (hi), paper 96x88 (paper); radius 2px except pills
+     arrangement: one tall ink slab bleeding off the right edge, red and gold satellites stacked against it, paper tile as relief
+     pattern: pills from the wordmark's joined OO (radius = half short side), cut from the cream ground across the slab — the logo's own shape is the most Regency-specific motif
+     steps: 8px unit, gut 24px; pill height 48 (6u), pill gap 24 (gut) -->
+<rect class="red" x="24" y="24" width="192" height="168" rx="2"/>
+<rect class="gold" x="72" y="216" width="144" height="104" rx="2"/>
+<rect class="ink" x="240" y="0" width="240" height="320"/>
+<rect class="paper" x="0" y="216" width="48" height="88" rx="2"/>
+<rect class="cr" x="272" y="48" width="176" height="48" rx="24"/>
+<rect class="cr" x="320" y="120" width="160" height="48" rx="24"/>
+<rect class="cr" x="272" y="192" width="120" height="48" rx="24"/>
+<rect class="paper" x="88" y="72" width="88" height="48" rx="24"/>
+</svg>
+<h1>Regency<br>Foods</h1>
+<p>Premium quality goods, at your door tomorrow.</p>
+</div>
