@@ -6,9 +6,11 @@ changed 2 December 2026) and committed here so it survives outside that one plac
 
 Live, browsable version: https://claude.ai/artifact/8jo9txrwS479NoCS2yneHo
 
-It supersedes `brand/Regency-Foods-Brand-Guidelines.pdf` for anything to do with the site.
-That PDF is Edition 02, October 2026, and is built on the old dark-green identity. This
-system is Prussian ink and Regency red on warm white, in Libre Franklin, and green appears
-in it only as the words "In stock".
+The written guidelines that go with it are `brand/Regency-Foods-Brand-Guidelines.pdf`
+(40 pages, 4 December 2026) - the same Prussian ink and Regency red identity in Libre
+Franklin. The two belong together: the PDF is the document, this is the working system.
+
+`brand/archive/Regency-Foods-Brand-Guidelines-Edition-02-SUPERSEDED.pdf` is the old October
+edition, built on the dark-green identity. Do not work from it.
 
 If the artifact changes, re-export it here. The repository is the copy that survives.
