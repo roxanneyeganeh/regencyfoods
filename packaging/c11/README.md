@@ -166,3 +166,21 @@ butter `#FFD24A`, cream `#F6EFE2`, sky `#9FC6F0`, plum `#6B2B5A`.
 G1 corner tumble · G2 stack tower · G3 flat lay with props · G4 wall of packs ·
 G5 scallop plinth · G6 falling · G7 pile crop · G8 pill forest · G9 diagonal grid ·
 G10 lean pair
+
+## The spin film
+
+`scripts/spin_c11.py` renders it: 102 frames, one unbroken linear 360 in 3.4s at 30fps, six
+cuts locked to the rotation, 1920x1080. It reads the textures in `blend/tex`, which are what
+`scripts/c11.py` writes, so the film always carries whatever the artwork currently is.
+
+Two things it does NOT inherit from the old spin rig in `scene.py`:
+
+* **No green.** The old rig stood the pecan pack on `#44AF5D`. There is no green anywhere in
+  this brand. Each pack now stands on a ground from the range's own palette: almond on
+  pistachio navy, pistachio on almond's peach, pecan on pistachio's pale blue.
+* 1920x1080, not 1280x720.
+
+`C11-spin-SUPERSEDED-old-artwork.mp4` is kept only so nobody mistakes it for the real thing.
+It predates the artwork being fixed: it has type running up the side gussets and the old
+back. **The gussets carry no type.** The approved front and back are `C11-APPROVAL-flat.png`
+in this folder - check any film against that file, not against memory.
