@@ -4,13 +4,15 @@ The spin is rendered once with nothing behind the pack, so the backdrop is a dec
 here rather than in Blender. Each colourway is three colours, one per pack, cut on the same
 frames as the rotation - the approved film's timing, untouched.
 
-Usage:  spin_grade.py <name> [<name> ...]      (no names = all of them)
+Usage:  spin_grade.py [--4k] <name> [<name> ...]      (no names = all of them)
 """
 import os, subprocess, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FRAMES = os.path.join(HERE, 'renders', 'spin-c11')
+FOURK = '--4k' in sys.argv
+FRAMES = os.path.join(HERE, 'renders', 'spin-c11-4k' if FOURK else 'spin-c11')
+TAG = '4k' if FOURK else '1080'
 OUT = '/home/claude/out/spin'
 
 FPS = 30
@@ -58,7 +60,7 @@ def build(name, scheme, keep_frames=False):
         Image.alpha_composite(bg, fg).convert('RGB').save(
             os.path.join(work, 'f%04d.png' % i))
     os.makedirs(OUT, exist_ok=True)
-    out = os.path.join(OUT, 'C11-spin-1080-%s.mp4' % name)
+    out = os.path.join(OUT, 'C11-spin-%s-%s.mp4' % (TAG, name))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS),
                     '-i', os.path.join(work, 'f%04d.png'),
                     '-c:v', 'libx264', '-crf', '17', '-preset', 'slow',
