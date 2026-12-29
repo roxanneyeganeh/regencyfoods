@@ -112,22 +112,9 @@ def cut(side, pad=6):
     return out.crop(out.getbbox())
 
 
-def _extend_arm(hand, grow=1.15):
-    """The crop ends at the forearm. Repeat the topmost opaque rows upward so the arm runs
-    off the edge of the frame instead of stopping in mid-air."""
-    a = np.asarray(hand).copy()
-    alpha = a[:, :, 3]
-    rows = np.flatnonzero((alpha > 140).any(1))
-    if rows.size == 0:
-        return hand
-    top = rows.min()
-    strip = a[top:top + 3].copy()
-    add = int(hand.height * grow)
-    out = np.zeros((hand.height + add, hand.width, 4), dtype=a.dtype)
-    out[add:] = a
-    for i in range(add):
-        out[i] = strip[i % 3]
-    return Image.fromarray(out, 'RGBA')
+def _arm_reaches(hand, x, W, side):
+    """True when the cut arm already runs off the side of the frame it came in from."""
+    return (x <= 0) if side == 'left' else (x + hand.width >= W)
 
 
 def _pinch(hand):
@@ -146,12 +133,23 @@ def place(render_path, out_path, pinch_left, pinch_right, hand_w=0.14):
     W, H = base.size
     for side, pinch in (('left', pinch_left), ('right', pinch_right)):
         hand = cut(side)
-        hand = _extend_arm(hand)
         w = max(1, int(W * hand_w))
         hand = hand.resize((w, round(hand.height * w / hand.width)), Image.LANCZOS)
         hx, hy = _pinch(hand)
         x = int(W * pinch[0]) - hx
         y = int(H * pinch[1]) - hy
+        # The arm has to leave the frame by the edge it came in from. Nothing is painted to
+        # make that happen - the hand is simply scaled up until the real arm reaches, which
+        # is what the reference does. Anything drawn in its place is invention and looks it.
+        grow = 0
+        while not _arm_reaches(hand, x, W, side) and grow < 40:
+            grow += 1
+            w2 = int(w * (1 + 0.025 * grow))
+            hand = cut(side)
+            hand = hand.resize((w2, round(hand.height * w2 / hand.width)), Image.LANCZOS)
+            hx, hy = _pinch(hand)
+            x = int(W * pinch[0]) - hx
+            y = int(H * pinch[1]) - hy
         base.alpha_composite(hand, (x, y))
     base.convert('RGB').save(out_path)
     print(out_path, base.size)
